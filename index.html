@@ -4,354 +4,249 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Asistente de Instrucciones - IES Doctora Josefa de los Reyes</title>
+  <!-- Tailwind CSS para un diseño moderno, limpio y 100% responsivo -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter para máxima legibilidad -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-main: #f8fafc;
-      --card-bg: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      
-      --primary: #2563eb;
-      --primary-soft: #eff6ff;
-      --primary-hover: #1d4ed8;
-      
-      --role-badge-bg: #e0e7ff;
-      --role-badge-text: #3730a3;
-      
-      --date-badge-bg: #fef3c7;
-      --date-badge-text: #92400e;
-      
-      --danger-bg: #ffe4e6;
-      --danger-border: #fecdd3;
-      --danger-text: #9f1239;
-      
-      --border-color: #e2e8f0;
-      --radius: 14px;
-      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.03);
-      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
-    }
-
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      margin: 0;
-      padding: 30px 15px;
-      line-height: 1.6;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    .app-container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    header {
-      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-      color: white;
-      padding: 24px 28px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-md);
-      margin-bottom: 25px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      text-align: center;
-    }
-
-    .header-logo {
-      max-height: 75px;
-      width: auto;
-      object-fit: contain;
-      background-color: rgba(255, 255, 255, 0.15);
-      padding: 6px;
-      border-radius: 10px;
-    }
-
-    .header-text {
-      flex: 1;
-      min-width: 250px;
-    }
-
-    header h1 {
-      margin: 0 0 6px 0;
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    header p {
-      margin: 0;
-      opacity: 0.92;
-      font-size: 0.98rem;
-      font-weight: 400;
-    }
-
-    .roles-section {
-      background: var(--card-bg);
-      padding: 20px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border-color);
-      margin-bottom: 20px;
-    }
-
-    .roles-section-title {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .grid-roles {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 10px;
-    }
-
-    .btn-rol {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-rol:hover {
-      background-color: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-      transform: translateY(-2px);
-    }
-
-    .btn-rol.active {
-      background-color: var(--primary);
-      color: white;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-    }
-
-    .bar-status {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 5px;
-      margin-bottom: 20px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .btn-sync {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.88rem;
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-
-    .btn-sync:hover {
-      background-color: var(--primary-soft);
-    }
-
-    .tarea-card {
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      border: 1px solid var(--border-color);
-      border-left: 5px solid var(--primary);
-      padding: 22px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .tarea-card.con-retraso {
-      border-left-color: #dc2626;
-    }
-
-    /* EFECTO SIRENA DE POLICÍA (ROJO Y AZUL CON RESPLANDOR) */
-    @keyframes sirenaPolicia {
+    /* Animación de pulso urgente más elegante y menos agresiva para la vista */
+    @keyframes pulsoUrgente {
       0%, 100% {
         background-color: #dc2626;
-        color: #ffffff;
-        border-color: #991b1b;
-        box-shadow: 0 0 10px rgba(220, 38, 38, 0.65);
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5);
       }
       50% {
-        background-color: #2563eb;
-        color: #ffffff;
-        border-color: #1e40af;
-        box-shadow: 0 0 10px rgba(37, 99, 235, 0.65);
+        background-color: #b91c1c;
+        box-shadow: 0 0 12px 2px rgba(220, 38, 38, 0.35);
       }
     }
 
-    .alerta-retraso {
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      margin-bottom: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid transparent;
-      animation: sirenaPolicia 0.9s infinite ease-in-out;
+    .badge-caducada {
+      animation: pulsoUrgente 1.8s infinite ease-in-out;
     }
 
-    .tarea-titulo {
-      margin: 0 0 14px 0;
-      font-size: 1.2rem;
-      color: var(--text-main);
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .meta-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .badge-rol {
-      background-color: var(--role-badge-bg);
-      color: var(--role-badge-text);
-    }
-
-    .badge-fecha {
-      background-color: var(--date-badge-bg);
-      color: var(--date-badge-text);
-      transition: all 0.3s ease;
-    }
-
-    .badge-fecha.caducada {
-      animation: sirenaPolicia 0.9s infinite ease-in-out;
-      border: 1px solid transparent;
-    }
-
-    .instrucciones-box {
-      background-color: #f8fafc;
-      border: 1px solid #f1f5f9;
-      border-radius: 10px;
-      padding: 16px;
-      font-size: 0.95rem;
-      color: #334155;
-      white-space: pre-wrap;
-    }
-
-    .instrucciones-box a {
-      color: var(--primary);
-      font-weight: 600;
-      text-decoration: underline;
-      word-break: break-all;
-    }
-
-    .state-box {
-      text-align: center;
-      padding: 50px 20px;
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      border: 1px dashed var(--border-color);
-      color: var(--text-muted);
-    }
-
-    .state-box h3 {
-      margin: 0 0 6px 0;
-      color: var(--text-main);
+    /* Estilo suave para el scroll */
+    html {
+      scroll-behavior: smooth;
     }
   </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 min-h-screen py-6 px-4 sm:px-6">
 
-<div class="app-container">
-  <header>
-    <img src="logo.png" alt="Logo IES Doctora Josefa de los Reyes" class="header-logo" onerror="this.style.display='none'">
-    <div class="header-text">
-      <h1>IES Doctora Josefa de los Reyes</h1>
-      <p>Asistente virtual del profesorado para la entrega de documentación</p>
+<div class="max-w-4xl mx-auto">
+  
+  <!-- CABECERA INSTITUCIONAL -->
+  <header class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 text-white p-6 sm:p-8 rounded-2xl shadow-lg mb-6 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-5 text-center sm:text-left">
+    <img 
+      src="logo.png" 
+      alt="Logo IES Doctora Josefa de los Reyes" 
+      class="h-16 sm:h-20 w-auto object-contain bg-white/15 p-2 rounded-xl backdrop-blur-sm shrink-0" 
+      onerror="this.style.display='none'"
+    >
+    <div class="flex-1">
+      <div class="inline-block px-2.5 py-0.5 mb-2 text-xs font-semibold tracking-wider uppercase bg-blue-950/40 text-blue-100 rounded-full border border-blue-400/30">
+        Portal Docente
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+        IES Doctora Josefa de los Reyes
+      </h1>
+      <p class="text-blue-100 text-sm sm:text-base mt-1 font-normal">
+        Asistente virtual del profesorado para plazos y entrega de documentación
+      </p>
     </div>
   </header>
 
-  <div class="roles-section">
-    <div class="roles-section-title">SELECCIONA TU ROL DOCENTE:</div>
-    <div class="grid-roles">
-      <button class="btn-rol" onclick="filtrarRol('Profesor (ESO)', this)">📋 Profesor (ESO)</button>
-      <button class="btn-rol" onclick="filtrarRol('Profesor (FP)', this)">📋 Profesor (FP)</button>
-      <button class="btn-rol" onclick="filtrarRol('Jefe de Departamento', this)">📋 Jefe de Departamento</button>
-      <button class="btn-rol" onclick="filtrarRol('Tutor (ESO)', this)">📋 Tutor (ESO)</button>
-      <button class="btn-rol" onclick="filtrarRol('Tutor (FP)', this)">📋 Tutor (FP)</button>
-      <button class="btn-rol" onclick="filtrarRol('Orientador', this)">📋 Orientador</button>
-      <button class="btn-rol" onclick="filtrarRol('Jefe del DACE', this)">📋 Jefe del DACE</button>
+  <!-- SELECTOR DE ROLES -->
+  <section class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 mb-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+        1. Selecciona tu rol docente
+      </h2>
+      <span id="badge-rol-guardado" class="hidden text-xs text-blue-600 font-medium bg-blue-50 px-2.5 py-0.5 rounded-full">
+        💾 Rol recordado automáticamente
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5" id="grid-roles">
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Profesor (ESO)" onclick="seleccionarRol('Profesor (ESO)')">
+        <span class="flex items-center gap-2"><span>📋</span> Profesor/a (ESO)</span>
+      </button>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Profesor (FP)" onclick="seleccionarRol('Profesor (FP)')">
+        <span class="flex items-center gap-2"><span>🛠️</span> Profesor/a (FP)</span>
+      </button>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Jefe de Departamento" onclick="seleccionarRol('Jefe de Departamento')">
+        <span class="flex items-center gap-2"><span>🗂️</span> Jefe/a de Dept.</span>
+      </button>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Tutor (ESO)" onclick="seleccionarRol('Tutor (ESO)')">
+        <span class="flex items-center gap-2"><span>🎓</span> Tutor/a (ESO)</span>
+      </button>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Tutor (FP)" onclick="seleccionarRol('Tutor (FP)')">
+        <span class="flex items-center gap-2"><span>💼</span> Tutor/a (FP)</span>
+      </button>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Orientador" onclick="seleccionarRol('Orientador')">
+        <span class="flex items-center gap-2"><span>🧭</span> Orientador/a</span>
+      </button>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Jefe del DACE" onclick="seleccionarRol('Jefe del DACE')">
+        <span class="flex items-center gap-2"><span>🎭</span> Jefe/a del DACE</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- BARRA DE ESTADO, BUSCADOR Y SINCRONIZACIÓN -->
+  <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-5 px-1">
+    <!-- Buscador rápido -->
+    <div class="relative flex-1 max-w-md" id="buscador-container" style="display: none;">
+      <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">🔍</span>
+      <input 
+        type="text" 
+        id="input-busqueda" 
+        placeholder="Filtrar instrucciones por palabra clave..." 
+        oninput="renderizarTareas()"
+        class="w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-sm"
+      >
+      <button 
+        type="button" 
+        id="btn-limpiar-busqueda" 
+        onclick="limpiarBusqueda()" 
+        class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600 text-xs font-bold"
+        title="Limpiar búsqueda"
+      >✕</button>
+    </div>
+
+    <!-- Estado de conexión y botón recargar -->
+    <div class="flex items-center justify-between sm:justify-end gap-3 text-xs sm:text-sm text-slate-500 ml-auto">
+      <span id="txt-status" class="flex items-center gap-1.5 font-medium">⏳ Sincronizando...</span>
+      <button 
+        type="button" 
+        onclick="cargarDatos(true)" 
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-blue-50 text-blue-600 font-semibold rounded-lg border border-slate-200 hover:border-blue-200 shadow-sm transition-colors"
+      >
+        <span id="icono-sync">🔄</span> Actualizar
+      </button>
     </div>
   </div>
 
-  <div class="bar-status">
-    <span id="txt-status">⏳ Sincronizando...</span>
-    <button class="btn-sync" onclick="cargarDatos()">🔄 Sincronizar</button>
+  <!-- RESUMEN DE TAREAS (Visible cuando hay un rol activo) -->
+  <div id="resumen-bar" class="hidden flex-wrap items-center justify-between gap-2 bg-blue-50/70 border border-blue-100 rounded-xl px-4 py-2.5 mb-5 text-xs sm:text-sm text-blue-900">
+    <div id="resumen-texto" class="font-medium"></div>
+    <label class="inline-flex items-center gap-2 cursor-pointer select-none text-slate-600 hover:text-slate-900">
+      <input type="checkbox" id="chk-ocultar-completadas" onchange="renderizarTareas()" class="rounded text-blue-600 focus:ring-blue-500">
+      <span>Ocultar marcadas como hechas</span>
+    </label>
   </div>
 
-  <div id="contenedor-tareas">
-    <div class="state-box">
-      <h3>Ningún rol seleccionado</h3>
-      <p>Haz clic en cualquiera de los botones de arriba para visualizar los plazos e instrucciones.</p>
+  <!-- CONTENEDOR PRINCIPAL DE TAREAS -->
+  <main id="contenedor-tareas" class="space-y-4">
+    <div class="text-center py-14 px-6 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500">
+      <div class="text-4xl mb-3">👆</div>
+      <h3 class="text-lg font-bold text-slate-800 mb-1">Ningún rol seleccionado</h3>
+      <p class="text-sm max-w-md mx-auto">Haz clic en cualquiera de los perfiles docentes de arriba para consultar tus plazos e instrucciones vigentes.</p>
     </div>
-  </div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="mt-10 text-center text-xs text-slate-400 pb-4">
+    IES Doctora Josefa de los Reyes · Las marcas de "Tarea hecha" se guardan localmente en tu navegador.
+  </footer>
+
 </div>
 
 <script>
+  // URL pública de Google Sheets en formato CSV
   const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTw-joIwxwmIL6BGsYebAw4X6iI9nxk5DijWImHsYEeG_WT_GGdt1BgCeNkp03ll0K-t9JGzly5ivdc/pub?gid=0&single=true&output=csv';
+  
+  // Claves para almacenamiento local en el navegador del docente
+  const STORAGE_KEY_ROL = 'ies_jdr_rol_seleccionado';
+  const STORAGE_KEY_HECHAS = 'ies_jdr_tareas_completadas';
 
   let datosCSV = [];
   let rolSeleccionado = '';
+  let tareasCompletadas = new Set();
 
+  // Cargar tareas marcadas como hechas desde localStorage
+  try {
+    const guardadas = JSON.parse(localStorage.getItem(STORAGE_KEY_HECHAS) || '[]');
+    if (Array.isArray(guardadas)) {
+      tareasCompletadas = new Set(guardadas);
+    }
+  } catch (e) {
+    console.warn('No se pudo leer el almacenamiento local:', e);
+  }
+
+  /**
+   * Normaliza cadenas eliminando tildes, espacios extra y pasando a minúsculas
+   */
   function normalizar(texto) {
     return texto ? String(texto).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim() : '';
   }
 
-  async function cargarDatos() {
+  /**
+   * Escapa caracteres HTML peligrosos para evitar inyección XSS antes de insertar texto en el DOM
+   */
+  function escaparHTML(texto) {
+    if (!texto) return '';
+    return String(texto)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  /**
+   * Convierte URLs en enlaces clicables de forma segura tras escapar el HTML
+   */
+  function autoLinkifySeguro(texto) {
+    const seguro = escaparHTML(texto);
+    const regex = /(https?:\/\/[^\s<]+)/g;
+    return seguro.replace(regex, url => 
+      `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 font-semibold underline break-all inline-flex items-center gap-1">${url} ↗</a>`
+    );
+  }
+
+  /**
+   * Descarga y procesa el CSV desde Google Sheets
+   */
+  async function cargarDatos(esManual = false) {
     const status = document.getElementById('txt-status');
+    const iconoSync = document.getElementById('icono-sync');
+    
     status.innerText = '⏳ Sincronizando datos...';
+    if (esManual) iconoSync.classList.add('animate-spin');
 
     try {
-      const response = await fetch(CSV_URL + (CSV_URL.includes('?') ? '&' : '?') + 'nocache=' + new Date().getTime());
-      if (!response.ok) throw new Error('Error de comunicación');
+      const separator = CSV_URL.includes('?') ? '&' : '?';
+      const response = await fetch(`${CSV_URL}${separator}nocache=${Date.now()}`);
+      
+      if (!response.ok) throw new Error('Error de red al obtener el CSV');
+      
       const text = await response.text();
       datosCSV = parseCSV(text);
-      status.innerText = '✅ Datos actualizados al instante.';
+      
+      const hora = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      status.innerText = `✅ Actualizado (${hora})`;
 
+      // Si ya había un rol seleccionado (o guardado), renderizamos
       if (rolSeleccionado) {
-        const btn = Array.from(document.querySelectorAll('.btn-rol')).find(b => b.innerText.includes(rolSeleccionado));
-        filtrarRol(rolSeleccionado, btn);
+        renderizarTareas();
       }
     } catch (e) {
-      status.innerText = '⚠️ Error al cargar los datos del CSV.';
+      console.error(e);
+      status.innerText = '⚠️ Error al conectar con la hoja de cálculo.';
+    } finally {
+      if (esManual) {
+        setTimeout(() => iconoSync.classList.remove('animate-spin'), 400);
+      }
     }
   }
 
+  /**
+   * Parser RFC-4180 robusto para CSV con saltos de línea y comillas internas
+   */
   function parseCSV(text) {
     if (!text) return [];
     let rows = [];
@@ -361,7 +256,7 @@
 
     for (let i = 0; i < text.length; i++) {
       let c = text[i];
-      let nextC = text[i+1];
+      let nextC = text[i + 1];
 
       if (c === '"') {
         if (insideQuotes && nextC === '"') {
@@ -374,7 +269,7 @@
         currentRow.push(currentVal.trim());
         currentVal = '';
       } else if ((c === '\r' || c === '\n') && !insideQuotes) {
-        if (c === '\r' && nextC === '\n') { i++; }
+        if (c === '\r' && nextC === '\n') i++;
         currentRow.push(currentVal.trim());
         if (currentRow.length > 0 && currentRow.some(cell => cell !== '')) {
           rows.push(currentRow);
@@ -385,6 +280,7 @@
         currentVal += c;
       }
     }
+    
     if (currentVal || currentRow.length > 0) {
       currentRow.push(currentVal.trim());
       if (currentRow.some(cell => cell !== '')) rows.push(currentRow);
@@ -406,12 +302,9 @@
     return result;
   }
 
-  function autoLinkify(texto) {
-    if (!texto) return '';
-    const regex = /(https?:\/\/[^\s]+)/g;
-    return String(texto).replace(regex, url => `<a href="${url}" target="_blank" rel="noopener">${url}</a>`);
-  }
-
+  /**
+   * Interpreta fechas tanto en formato español (DD/MM/YYYY) como textual ("15 de mayo")
+   */
   function parseFecha(fechaStr) {
     if (!fechaStr) return null;
     const str = normalizar(fechaStr);
@@ -460,93 +353,271 @@
     return null;
   }
 
-  function filtrarRol(nombreRol, elementoBoton) {
+  /**
+   * Selecciona un rol, actualiza estilos de botones y guarda la preferencia
+   */
+  function seleccionarRol(nombreRol, esAutomatico = false) {
+    rolSeleccionado = nombreRol;
+    
     try {
-      rolSeleccionado = nombreRol;
+      localStorage.setItem(STORAGE_KEY_ROL, nombreRol);
+    } catch (e) {}
 
-      document.querySelectorAll('.btn-rol').forEach(b => b.classList.remove('active'));
-      if (elementoBoton) elementoBoton.classList.add('active');
+    // Mostrar etiqueta si se cargó desde memoria
+    const badgeGuardado = document.getElementById('badge-rol-guardado');
+    if (esAutomatico) {
+      badgeGuardado.classList.remove('hidden');
+    } else {
+      badgeGuardado.classList.add('hidden');
+    }
 
-      const contenedor = document.getElementById('contenedor-tareas');
-      if (!contenedor) return;
-      contenedor.innerHTML = '';
-
-      const hoy = new Date();
-      hoy.setHours(0,0,0,0);
-
-      const rolBuscado = normalizar(nombreRol);
-
-      let tareas = datosCSV.filter(f => {
-        const keyMostrar = Object.keys(f).find(k => normalizar(k) === 'mostrar');
-        const keyRol = Object.keys(f).find(k => normalizar(k) === 'rol');
-
-        if (!keyMostrar || !keyRol) return false;
-
-        const valMostrar = normalizar(f[keyMostrar]);
-        const valRol = normalizar(f[keyRol]);
-
-        const estaActivo = valMostrar.startsWith('s');
-        const coincideRol = valRol.includes(rolBuscado);
-
-        return estaActivo && coincideRol;
-      });
-
-      if (tareas.length === 0) {
-        contenedor.innerHTML = `
-          <div class="state-box">
-            <h3>Sin tareas pendientes</h3>
-            <p>No constan tareas marcadas como visibles ('Sí') para <strong>${nombreRol}</strong>.</p>
-          </div>`;
-        return;
+    // Actualizar estado visual de los botones
+    document.querySelectorAll('.btn-rol').forEach(btn => {
+      const esActivo = btn.getAttribute('data-rol') === nombreRol;
+      if (esActivo) {
+        btn.className = 'btn-rol flex items-center justify-between bg-blue-600 text-white border border-blue-600 px-3.5 py-3 rounded-xl font-semibold text-sm shadow-md shadow-blue-600/20 transition-all duration-150 text-left ring-2 ring-blue-600 ring-offset-1';
+      } else {
+        btn.className = 'btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left';
       }
+    });
 
-      tareas = tareas.map(t => {
-        const keyFecha = Object.keys(t).find(k => normalizar(k) === 'fecha') || 'Fecha';
-        return {
-          ...t,
-          _fechaObj: parseFecha(t[keyFecha])
-        };
-      });
+    // Mostrar barra de búsqueda y resumen
+    document.getElementById('buscador-container').style.display = 'block';
+    document.getElementById('resumen-bar').classList.remove('hidden');
+    document.getElementById('resumen-bar').classList.add('flex');
 
-      tareas.sort((a, b) => {
-        if (!a._fechaObj && !b._fechaObj) return 0;
-        if (!a._fechaObj) return 1;
-        if (!b._fechaObj) return -1;
-        return a._fechaObj.getTime() - b._fechaObj.getTime();
-      });
-
-      tareas.forEach(t => {
-        const keyAccion = Object.keys(t).find(k => normalizar(k) === 'accion') || 'Acción';
-        const keyFecha = Object.keys(t).find(k => normalizar(k) === 'fecha') || 'Fecha';
-        const keyInstruccion = Object.keys(t).find(k => normalizar(k) === 'instruccion') || 'Instrucción';
-        const keyRol = Object.keys(t).find(k => normalizar(k) === 'rol') || 'Rol';
-
-        let esRetraso = false;
-        if (t._fechaObj && t._fechaObj.getTime() < hoy.getTime()) {
-          esRetraso = true;
-        }
-
-        let textoInstrucciones = autoLinkify(t[keyInstruccion]);
-
-        let htmlCard = `
-          <div class="tarea-card ${esRetraso ? 'con-retraso' : ''}">
-            ${esRetraso ? '<div class="alerta-retraso">⚠️ ¡ATENCIÓN! ¡La fecha ya ha pasado!</div>' : ''}
-            <h2 class="tarea-titulo">📌 ${t[keyAccion] || 'Sin nombre'}</h2>
-            
-            <div class="meta-badges">
-              <span class="badge badge-rol">👤 ${t[keyRol]}</span>
-              <span class="badge badge-fecha ${esRetraso ? 'caducada' : ''}">📅 Fecha límite: ${t[keyFecha] || 'Sin fecha'}</span>
-            </div>
-
-            <div class="instrucciones-box">${textoInstrucciones}</div>
-          </div>
-        `;
-        contenedor.innerHTML += htmlCard;
-      });
-    } catch (err) {}
+    renderizarTareas();
   }
 
-  cargarDatos();
+  /**
+   * Alterna el estado de completado de una tarea (guardado en localStorage)
+   */
+  function toggleTareaHecha(idTarea) {
+    if (tareasCompletadas.has(idTarea)) {
+      tareasCompletadas.delete(idTarea);
+    } else {
+      tareasCompletadas.add(idTarea);
+    }
+    try {
+      localStorage.setItem(STORAGE_KEY_HECHAS, JSON.stringify(Array.from(tareasCompletadas)));
+    } catch (e) {}
+    renderizarTareas();
+  }
+
+  /**
+   * Limpia el campo de búsqueda
+   */
+  function limpiarBusqueda() {
+    const input = document.getElementById('input-busqueda');
+    input.value = '';
+    renderizarTareas();
+    input.focus();
+  }
+
+  /**
+   * Filtra, ordena y dibuja las tarjetas de instrucciones en pantalla
+   */
+  function renderizarTareas() {
+    if (!rolSeleccionado) return;
+
+    const contenedor = document.getElementById('contenedor-tareas');
+    const resumenTexto = document.getElementById('resumen-texto');
+    const inputBusqueda = document.getElementById('input-busqueda');
+    const btnLimpiar = document.getElementById('btn-limpiar-busqueda');
+    const ocultarCompletadas = document.getElementById('chk-ocultar-completadas').checked;
+
+    const terminoBusqueda = normalizar(inputBusqueda.value);
+    if (terminoBusqueda.length > 0) {
+      btnLimpiar.classList.remove('hidden');
+    } else {
+      btnLimpiar.classList.add('hidden');
+    }
+
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    const msPorDia = 1000 * 60 * 60 * 24;
+
+    const rolBuscado = normalizar(rolSeleccionado);
+
+    // 1. Filtrado por visibilidad y rol
+    let tareas = datosCSV.filter(f => {
+      const keyMostrar = Object.keys(f).find(k => normalizar(k) === 'mostrar');
+      const keyRol = Object.keys(f).find(k => normalizar(k) === 'rol');
+      if (!keyMostrar || !keyRol) return false;
+
+      const estaActivo = normalizar(f[keyMostrar]).startsWith('s');
+      const coincideRol = normalizar(f[keyRol]).includes(rolBuscado);
+      return estaActivo && coincideRol;
+    });
+
+    // 2. Enriquecer objetos con claves normalizadas, fecha parseada e ID único
+    tareas = tareas.map(t => {
+      const keyAccion = Object.keys(t).find(k => normalizar(k) === 'accion') || 'Acción';
+      const keyFecha = Object.keys(t).find(k => normalizar(k) === 'fecha') || 'Fecha';
+      const keyInstruccion = Object.keys(t).find(k => normalizar(k) === 'instruccion') || 'Instrucción';
+      const keyRol = Object.keys(t).find(k => normalizar(k) === 'rol') || 'Rol';
+
+      const accionVal = t[keyAccion] || 'Sin nombre';
+      const fechaVal = t[keyFecha] || 'Sin fecha';
+      const instruccionVal = t[keyInstruccion] || '';
+      const rolVal = t[keyRol] || rolSeleccionado;
+
+      // ID determinista basado en rol + título para recordar si el docente la marcó como hecha
+      const idUnico = normalizar(`${rolSeleccionado}_${accionVal}`);
+
+      return {
+        accion: accionVal,
+        fechaTexto: fechaVal,
+        instruccion: instruccionVal,
+        rol: rolVal,
+        fechaObj: parseFecha(fechaVal),
+        id: idUnico
+      };
+    });
+
+    // 3. Filtrado por palabra clave en buscador
+    if (terminoBusqueda) {
+      tareas = tareas.filter(t => 
+        normalizar(t.accion).includes(terminoBusqueda) || 
+        normalizar(t.instruccion).includes(terminoBusqueda)
+      );
+    }
+
+    // Calcular estadísticas antes de ocultar completadas
+    const totalRol = tareas.length;
+    const hechasCount = tareas.filter(t => tareasCompletadas.has(t.id)).length;
+    resumenTexto.innerHTML = `Mostrando <strong>${totalRol}</strong> ${totalRol === 1 ? 'instrucción' : 'instrucciones'} para <strong>${escaparHTML(rolSeleccionado)}</strong> · <span class="text-emerald-700 font-semibold">${hechasCount} completadas</span>`;
+
+    // 4. Ocultar completadas si el checkbox está activo
+    if (ocultarCompletadas) {
+      tareas = tareas.filter(t => !tareasCompletadas.has(t.id));
+    }
+
+    // Estado vacío
+    if (tareas.length === 0) {
+      contenedor.innerHTML = `
+        <div class="text-center py-12 px-6 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500">
+          <div class="text-3xl mb-2">✨</div>
+          <h3 class="text-base font-bold text-slate-800 mb-1">No hay instrucciones que mostrar</h3>
+          <p class="text-sm">No constan tareas pendientes con los filtros actuales para <strong>${escaparHTML(rolSeleccionado)}</strong>.</p>
+        </div>`;
+      return;
+    }
+
+    // 5. Ordenar cronológicamente (más próximas primero; "Sin fecha" al final)
+    tareas.sort((a, b) => {
+      if (!a.fechaObj && !b.fechaObj) return 0;
+      if (!a.fechaObj) return 1;
+      if (!b.fechaObj) return -1;
+      return a.fechaObj.getTime() - b.fechaObj.getTime();
+    });
+
+    // 6. Construir el HTML de todas las tarjetas
+    const htmlTarjetas = tareas.map(t => {
+      const estaHecha = tareasCompletadas.has(t.id);
+      let estadoPlazo = 'normal'; // 'caducada' | 'proxima' | 'normal'
+      let diasRestantes = null;
+
+      if (t.fechaObj && !estaHecha) {
+        diasRestantes = Math.round((t.fechaObj.getTime() - hoy.getTime()) / msPorDia);
+        if (diasRestantes < 0) {
+          estadoPlazo = 'caducada';
+        } else if (diasRestantes <= 5) {
+          estadoPlazo = 'proxima';
+        }
+      }
+
+      // Clases dinámicas según urgencia o estado completado
+      let borderClass = 'border-l-blue-600';
+      let cardOpacity = '';
+      if (estaHecha) {
+        borderClass = 'border-l-emerald-500';
+        cardOpacity = 'opacity-75 bg-slate-50/80';
+      } else if (estadoPlazo === 'caducada') {
+        borderClass = 'border-l-red-600';
+      } else if (estadoPlazo === 'proxima') {
+        borderClass = 'border-l-amber-500';
+      }
+
+      // Banner superior de aviso
+      let bannerAviso = '';
+      if (!estaHecha && estadoPlazo === 'caducada') {
+        const diasRetraso = Math.abs(diasRestantes);
+        bannerAviso = `
+          <div class="badge-caducada inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold text-white bg-red-600 mb-3">
+            ⚠️ PLAZO VENCIDO (hace ${diasRetraso} ${diasRetraso === 1 ? 'día' : 'días'})
+          </div>`;
+      } else if (!estaHecha && estadoPlazo === 'proxima') {
+        const textoDias = diasRestantes === 0 ? '¡Vence HOY!' : `Vence en ${diasRestantes} ${diasRestantes === 1 ? 'día' : 'días'}`;
+        bannerAviso = `
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 mb-3">
+            ⏳ ${textoDias}
+          </div>`;
+      }
+
+      // Badge de fecha
+      let badgeFechaClass = 'bg-amber-50 text-amber-900 border-amber-200';
+      if (estaHecha) {
+        badgeFechaClass = 'bg-slate-100 text-slate-500 border-slate-200';
+      } else if (estadoPlazo === 'caducada') {
+        badgeFechaClass = 'bg-red-100 text-red-800 border-red-300 font-bold';
+      }
+
+      const textoInstrucciones = autoLinkifySeguro(t.instruccion);
+
+      return `
+        <article class="bg-white rounded-2xl border border-slate-200 border-l-4 ${borderClass} ${cardOpacity} p-5 sm:p-6 shadow-sm transition-all duration-200">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div class="flex-1">
+              ${bannerAviso}
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug ${estaHecha ? 'line-through text-slate-500' : ''}">
+                ${estaHecha ? '✅' : '📌'} ${escaparHTML(t.accion)}
+              </h2>
+            </div>
+
+            <!-- Botón para marcar como hecha -->
+            <button 
+              type="button" 
+              onclick="toggleTareaHecha('${t.id.replace(/'/g, "\\'")}')"
+              class="self-start shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                estaHecha 
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' 
+                  : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900'
+              }"
+              title="Marcar o desmarcar esta tarea en tu navegador"
+            >
+              ${estaHecha ? '✓ Completada' : '○ Marcar hecha'}
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-3 mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-100">
+              👤 ${escaparHTML(t.rol)}
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${badgeFechaClass}">
+              📅 Fecha límite: ${escaparHTML(t.fechaTexto)}
+            </span>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-4 text-sm sm:text-[15px] text-slate-700 whitespace-pre-wrap leading-relaxed">${textoInstrucciones}</div>
+        </article>
+      `;
+    }).join('');
+
+    contenedor.innerHTML = htmlTarjetas;
+  }
+
+  // Inicialización al cargar la página
+  window.addEventListener('DOMContentLoaded', () => {
+    try {
+      const rolGuardado = localStorage.getItem(STORAGE_KEY_ROL);
+      if (rolGuardado) {
+        seleccionarRol(rolGuardado, true);
+      }
+    } catch (e) {}
+    
+    cargarDatos();
+  });
 </script>
 
 </body>
