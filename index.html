@@ -163,6 +163,21 @@
   const STORAGE_KEY_ROL = 'ies_jdr_rol_seleccionado';
   const STORAGE_KEY_HECHAS = 'ies_jdr_tareas_completadas';
 
+  // Mapeo entre el valor interno del CSV y el texto inclusivo mostrado en pantalla
+  const ETIQUETAS_ROLES = {
+    'Profesor (ESO)': 'Profesor/a (ESO)',
+    'Profesor (FP)': 'Profesor/a (FP)',
+    'Jefe de Departamento': 'Jefe/a de Departamento',
+    'Tutor (ESO)': 'Tutor/a (ESO)',
+    'Tutor (FP)': 'Tutor/a (FP)',
+    'Orientador': 'Orientador/a',
+    'Jefe del DACE': 'Jefe/a del DACE'
+  };
+
+  function obtenerEtiquetaRol(rolInterno) {
+    return ETIQUETAS_ROLES[rolInterno] || rolInterno;
+  }
+
   let datosCSV = [];
   let rolSeleccionado = '';
   let tareasCompletadas = new Set();
@@ -486,7 +501,8 @@
     // Calcular estadísticas antes de ocultar completadas
     const totalRol = tareas.length;
     const hechasCount = tareas.filter(t => tareasCompletadas.has(t.id)).length;
-    resumenTexto.innerHTML = `Mostrando <strong>${totalRol}</strong> ${totalRol === 1 ? 'instrucción' : 'instrucciones'} para <strong>${escaparHTML(rolSeleccionado)}</strong> · <span class="text-emerald-700 font-semibold">${hechasCount} completadas</span>`;
+    const nombreRolVisible = obtenerEtiquetaRol(rolSeleccionado);
+    resumenTexto.innerHTML = `Mostrando <strong>${totalRol}</strong> ${totalRol === 1 ? 'instrucción' : 'instrucciones'} para <strong>${escaparHTML(nombreRolVisible)}</strong> · <span class="text-emerald-700 font-semibold">${hechasCount} completadas</span>`;
 
     // 4. Ocultar completadas si el checkbox está activo
     if (ocultarCompletadas) {
@@ -499,7 +515,7 @@
         <div class="text-center py-12 px-6 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500">
           <div class="text-3xl mb-2">✨</div>
           <h3 class="text-base font-bold text-slate-800 mb-1">No hay instrucciones que mostrar</h3>
-          <p class="text-sm">No constan tareas pendientes con los filtros actuales para <strong>${escaparHTML(rolSeleccionado)}</strong>.</p>
+          <p class="text-sm">No constan tareas pendientes con los filtros actuales para <strong>${escaparHTML(nombreRolVisible)}</strong>.</p>
         </div>`;
       return;
     }
