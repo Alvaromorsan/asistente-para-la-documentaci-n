@@ -40,58 +40,78 @@
 <div class="max-w-4xl mx-auto">
   
   <!-- CABECERA INSTITUCIONAL -->
-  <header class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 text-white p-6 sm:p-8 rounded-2xl shadow-lg mb-6 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-5 text-center sm:text-left">
+  <header class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 text-white p-5 sm:p-8 rounded-2xl shadow-lg mb-6 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-4 sm:gap-5 text-center sm:text-left">
     <img 
       src="logo.png" 
       alt="Logo IES Doctora Josefa de los Reyes" 
-      class="h-16 sm:h-20 w-auto object-contain bg-white/15 p-2 rounded-xl backdrop-blur-sm shrink-0" 
+      class="h-14 sm:h-20 w-auto object-contain bg-white/15 p-2 rounded-xl backdrop-blur-sm shrink-0" 
       onerror="this.style.display='none'"
     >
-    <div class="flex-1">
-      <div class="inline-block px-2.5 py-0.5 mb-2 text-xs font-semibold tracking-wider uppercase bg-blue-950/40 text-blue-100 rounded-full border border-blue-400/30">
+    <div class="flex-1 min-w-0">
+      <div class="inline-block px-2.5 py-0.5 mb-1.5 text-xs font-semibold tracking-wider uppercase bg-blue-950/40 text-blue-100 rounded-full border border-blue-400/30">
         Portal Docente
       </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+      <h1 class="text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-tight">
         IES Doctora Josefa de los Reyes
       </h1>
-      <p class="text-blue-100 text-sm sm:text-base mt-1 font-normal">
+      <p class="text-blue-100 text-xs sm:text-base mt-1 font-normal">
         Asistente virtual del profesorado para plazos y entrega de documentación
       </p>
     </div>
   </header>
 
-  <!-- SELECTOR DE ROLES -->
+  <!-- SELECTOR DE ROLES (MULTISELECCIÓN) -->
   <section class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 mb-5">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
-        1. Selecciona tu rol docente
-      </h2>
-      <span id="badge-rol-guardado" class="hidden text-xs text-blue-600 font-medium bg-blue-50 px-2.5 py-0.5 rounded-full">
-        💾 Rol recordado automáticamente
-      </span>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+          1. Selecciona tu rol o roles docentes
+        </h2>
+        <p class="text-xs text-slate-400 mt-0.5">Puedes activar varios a la vez (ej. Profesor y Tutor)</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="badge-rol-guardado" class="hidden text-xs text-blue-600 font-medium bg-blue-50 px-2.5 py-1 rounded-full">
+          💾 Roles recordados
+        </span>
+        <button 
+          type="button" 
+          id="btn-limpiar-roles" 
+          onclick="limpiarRoles()" 
+          class="hidden text-xs text-slate-500 hover:text-red-600 font-semibold bg-slate-100 hover:bg-red-50 px-2.5 py-1 rounded-lg transition-colors"
+        >
+          ✕ Limpiar selección
+        </button>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5" id="grid-roles">
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Profesor (ESO)" onclick="seleccionarRol('Profesor (ESO)')">
-        <span class="flex items-center gap-2"><span>📋</span> Profesor/a (ESO)</span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Profesor (ESO)" onclick="toggleRol('Profesor (ESO)')">
+        <span class="flex items-center gap-2"><span>📋</span> Profesor (ESO)</span>
+        <span class="check-indicator text-xs opacity-40">○</span>
       </button>
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Profesor (FP)" onclick="seleccionarRol('Profesor (FP)')">
-        <span class="flex items-center gap-2"><span>🛠️</span> Profesor/a (FP)</span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Profesor (FP)" onclick="toggleRol('Profesor (FP)')">
+        <span class="flex items-center gap-2"><span>🛠️</span> Profesor (FP)</span>
+        <span class="check-indicator text-xs opacity-40">○</span>
       </button>
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Jefe de Departamento" onclick="seleccionarRol('Jefe de Departamento')">
-        <span class="flex items-center gap-2"><span>🗂️</span> Jefe/a de Dept.</span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Jefe de Departamento" onclick="toggleRol('Jefe de Departamento')">
+        <span class="flex items-center gap-2"><span>🗂️</span> Jefe de Departamento</span>
+        <span class="check-indicator text-xs opacity-40">○</span>
       </button>
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Tutor (ESO)" onclick="seleccionarRol('Tutor (ESO)')">
-        <span class="flex items-center gap-2"><span>🎓</span> Tutor/a (ESO)</span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Tutor (ESO)" onclick="toggleRol('Tutor (ESO)')">
+        <span class="flex items-center gap-2"><span>🎓</span> Tutor (ESO)</span>
+        <span class="check-indicator text-xs opacity-40">○</span>
       </button>
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Tutor (FP)" onclick="seleccionarRol('Tutor (FP)')">
-        <span class="flex items-center gap-2"><span>💼</span> Tutor/a (FP)</span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Tutor (FP)" onclick="toggleRol('Tutor (FP)')">
+        <span class="flex items-center gap-2"><span>💼</span> Tutor (FP)</span>
+        <span class="check-indicator text-xs opacity-40">○</span>
       </button>
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Orientador" onclick="seleccionarRol('Orientador')">
-        <span class="flex items-center gap-2"><span>🧭</span> Orientador/a</span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Orientador" onclick="toggleRol('Orientador')">
+        <span class="flex items-center gap-2"><span>🧭</span> Orientador</span>
+        <span class="check-indicator text-xs opacity-40">○</span>
       </button>
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Jefe del DACE" onclick="seleccionarRol('Jefe del DACE')">
-        <span class="flex items-center gap-2"><span>🎭</span> Jefe/a del DACE</span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Jefe del DACE" onclick="toggleRol('Jefe del DACE')">
+        <span class="flex items-center gap-2"><span>🎭</span> Jefe del DACE</span>
+        <span class="check-indicator text-xs opacity-40">○</span>
       </button>
     </div>
   </section>
@@ -144,7 +164,7 @@
     <div class="text-center py-14 px-6 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500">
       <div class="text-4xl mb-3">👆</div>
       <h3 class="text-lg font-bold text-slate-800 mb-1">Ningún rol seleccionado</h3>
-      <p class="text-sm max-w-md mx-auto">Haz clic en cualquiera de los perfiles docentes de arriba para consultar tus plazos e instrucciones vigentes.</p>
+      <p class="text-sm max-w-md mx-auto">Haz clic en uno o varios perfiles docentes de arriba para consultar tus plazos e instrucciones vigentes.</p>
     </div>
   </main>
 
@@ -160,26 +180,11 @@
   const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTw-joIwxwmIL6BGsYebAw4X6iI9nxk5DijWImHsYEeG_WT_GGdt1BgCeNkp03ll0K-t9JGzly5ivdc/pub?gid=0&single=true&output=csv';
   
   // Claves para almacenamiento local en el navegador del docente
-  const STORAGE_KEY_ROL = 'ies_jdr_rol_seleccionado';
+  const STORAGE_KEY_ROLES = 'ies_jdr_roles_seleccionados';
   const STORAGE_KEY_HECHAS = 'ies_jdr_tareas_completadas';
 
-  // Mapeo entre el valor interno del CSV y el texto inclusivo mostrado en pantalla
-  const ETIQUETAS_ROLES = {
-    'Profesor (ESO)': 'Profesor/a (ESO)',
-    'Profesor (FP)': 'Profesor/a (FP)',
-    'Jefe de Departamento': 'Jefe/a de Departamento',
-    'Tutor (ESO)': 'Tutor/a (ESO)',
-    'Tutor (FP)': 'Tutor/a (FP)',
-    'Orientador': 'Orientador/a',
-    'Jefe del DACE': 'Jefe/a del DACE'
-  };
-
-  function obtenerEtiquetaRol(rolInterno) {
-    return ETIQUETAS_ROLES[rolInterno] || rolInterno;
-  }
-
   let datosCSV = [];
-  let rolSeleccionado = '';
+  let rolesSeleccionados = new Set();
   let tareasCompletadas = new Set();
 
   // Cargar tareas marcadas como hechas desde localStorage
@@ -200,43 +205,43 @@
   }
 
   /**
-   * Escapa caracteres HTML peligrosos para evitar inyección XSS antes de insertar texto en el DOM
+   * Escapa caracteres HTML peligrosos para prevenir XSS al renderizar datos del CSV
    */
   function escaparHTML(texto) {
     if (!texto) return '';
     return String(texto)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
   }
 
   /**
-   * Convierte URLs en enlaces clicables de forma segura tras escapar el HTML
+   * Escapa el texto y convierte URLs http/https en enlaces clicables seguros
    */
-  function autoLinkifySeguro(texto) {
+  function formatearInstrucciones(texto) {
+    if (!texto) return '';
     const seguro = escaparHTML(texto);
-    const regex = /(https?:\/\/[^\s<]+)/g;
-    return seguro.replace(regex, url => 
-      `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 font-semibold underline break-all inline-flex items-center gap-1">${url} ↗</a>`
+    const regexUrl = /(https?:\/\/[^\s<]+)/g;
+    return seguro.replace(regexUrl, url => 
+      `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 font-semibold underline break-all">${url}</a>`
     );
   }
 
   /**
    * Descarga y procesa el CSV desde Google Sheets
    */
-  async function cargarDatos(esManual = false) {
+  async function cargarDatos(manual = false) {
     const status = document.getElementById('txt-status');
     const iconoSync = document.getElementById('icono-sync');
     
-    status.innerText = '⏳ Sincronizando datos...';
-    if (esManual) iconoSync.classList.add('animate-spin');
+    status.innerText = '⏳ Sincronizando...';
+    if (manual && iconoSync) iconoSync.classList.add('animate-spin');
 
     try {
-      const separator = CSV_URL.includes('?') ? '&' : '?';
-      const response = await fetch(`${CSV_URL}${separator}nocache=${Date.now()}`);
-      
+      const separador = CSV_URL.includes('?') ? '&' : '?';
+      const response = await fetch(`${CSV_URL}${separador}nocache=${Date.now()}`);
       if (!response.ok) throw new Error('Error de red al obtener el CSV');
       
       const text = await response.text();
@@ -245,22 +250,19 @@
       const hora = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
       status.innerText = `✅ Actualizado (${hora})`;
 
-      // Si ya había un rol seleccionado (o guardado), renderizamos
-      if (rolSeleccionado) {
+      if (rolesSeleccionados.size > 0) {
         renderizarTareas();
       }
     } catch (e) {
       console.error(e);
-      status.innerText = '⚠️ Error al conectar con la hoja de cálculo.';
+      status.innerText = '⚠️ Error al conectar con la hoja de cálculo';
     } finally {
-      if (esManual) {
-        setTimeout(() => iconoSync.classList.remove('animate-spin'), 400);
-      }
+      if (iconoSync) iconoSync.classList.remove('animate-spin');
     }
   }
 
   /**
-   * Parser RFC-4180 robusto para CSV con saltos de línea y comillas internas
+   * Parser CSV robusto que soporta saltos de línea y comas dentro de celdas entrecomilladas
    */
   function parseCSV(text) {
     if (!text) return [];
@@ -295,7 +297,7 @@
         currentVal += c;
       }
     }
-    
+
     if (currentVal || currentRow.length > 0) {
       currentRow.push(currentVal.trim());
       if (currentRow.some(cell => cell !== '')) rows.push(currentRow);
@@ -303,13 +305,13 @@
 
     if (rows.length === 0) return [];
 
-    let headers = rows[0].map(h => h.replace(/^"|"$/g, '').trim());
-    let result = [];
+    const headers = rows[0].map(h => h.replace(/^"|"$/g, '').trim());
+    const result = [];
 
     for (let i = 1; i < rows.length; i++) {
-      let obj = {};
+      const obj = {};
       headers.forEach((header, index) => {
-        let val = rows[i][index] ? rows[i][index].replace(/^"|"$/g, '').trim() : '';
+        const val = rows[i][index] ? rows[i][index].replace(/^"|"$/g, '').trim() : '';
         obj[header] = val;
       });
       result.push(obj);
@@ -318,7 +320,7 @@
   }
 
   /**
-   * Interpreta fechas tanto en formato español (DD/MM/YYYY) como textual ("15 de mayo")
+   * Interpreta fechas tanto en formato español texto ("15 de octubre") como numérico ("15/10/2025")
    */
   function parseFecha(fechaStr) {
     if (!fechaStr) return null;
@@ -336,18 +338,18 @@
         if (str.includes(mesNom)) {
           const numMatch = str.match(/\b(\d{1,2})\b/);
           if (numMatch) {
-            let dia = parseInt(numMatch[1], 10);
-            let mes = meses[mesNom];
+            const dia = parseInt(numMatch[1], 10);
+            const mes = meses[mesNom];
             const anioMatch = str.match(/\b(20\d{2})\b/);
-            let hoy = new Date();
-            let anio = anioMatch ? parseInt(anioMatch[1], 10) : hoy.getFullYear();
-            let d = new Date(anio, mes, dia);
+            const hoy = new Date();
+            const anio = anioMatch ? parseInt(anioMatch[1], 10) : hoy.getFullYear();
+            const d = new Date(anio, mes, dia);
             if (!isNaN(d.getTime())) return d;
           }
         }
       }
 
-      let partes = str.split(/[\/-]/);
+      const partes = str.split(/[\/-]/);
       if (partes.length === 3) {
         let p1 = parseInt(partes[0], 10);
         let p2 = parseInt(partes[1], 10);
@@ -369,39 +371,75 @@
   }
 
   /**
-   * Selecciona un rol, actualiza estilos de botones y guarda la preferencia
+   * Activa o desactiva un rol en la selección múltiple y guarda la preferencia
    */
-  function seleccionarRol(nombreRol, esAutomatico = false) {
-    rolSeleccionado = nombreRol;
-    
-    try {
-      localStorage.setItem(STORAGE_KEY_ROL, nombreRol);
-    } catch (e) {}
-
-    // Mostrar etiqueta si se cargó desde memoria
-    const badgeGuardado = document.getElementById('badge-rol-guardado');
-    if (esAutomatico) {
-      badgeGuardado.classList.remove('hidden');
+  function toggleRol(nombreRol) {
+    if (rolesSeleccionados.has(nombreRol)) {
+      rolesSeleccionados.delete(nombreRol);
     } else {
-      badgeGuardado.classList.add('hidden');
+      rolesSeleccionados.add(nombreRol);
     }
 
-    // Actualizar estado visual de los botones
+    document.getElementById('badge-rol-guardado').classList.add('hidden');
+    guardarYActualizarRoles();
+  }
+
+  /**
+   * Desmarca todos los roles seleccionados
+   */
+  function limpiarRoles() {
+    rolesSeleccionados.clear();
+    document.getElementById('badge-rol-guardado').classList.add('hidden');
+    guardarYActualizarRoles();
+  }
+
+  /**
+   * Persiste los roles seleccionados, actualiza los botones y renderiza la vista
+   */
+  function guardarYActualizarRoles() {
+    try {
+      localStorage.setItem(STORAGE_KEY_ROLES, JSON.stringify(Array.from(rolesSeleccionados)));
+    } catch (e) {}
+
     document.querySelectorAll('.btn-rol').forEach(btn => {
-      const esActivo = btn.getAttribute('data-rol') === nombreRol;
+      const rolBtn = btn.getAttribute('data-rol');
+      const esActivo = rolesSeleccionados.has(rolBtn);
+      const indicator = btn.querySelector('.check-indicator');
+
       if (esActivo) {
         btn.className = 'btn-rol flex items-center justify-between bg-blue-600 text-white border border-blue-600 px-3.5 py-3 rounded-xl font-semibold text-sm shadow-md shadow-blue-600/20 transition-all duration-150 text-left ring-2 ring-blue-600 ring-offset-1';
+        if (indicator) {
+          indicator.textContent = '✓';
+          indicator.className = 'check-indicator text-xs font-bold opacity-100';
+        }
       } else {
         btn.className = 'btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left';
+        if (indicator) {
+          indicator.textContent = '○';
+          indicator.className = 'check-indicator text-xs opacity-40';
+        }
       }
     });
 
-    // Mostrar barra de búsqueda y resumen
-    document.getElementById('buscador-container').style.display = 'block';
-    document.getElementById('resumen-bar').classList.remove('hidden');
-    document.getElementById('resumen-bar').classList.add('flex');
-
-    renderizarTareas();
+    const btnLimpiarRoles = document.getElementById('btn-limpiar-roles');
+    if (rolesSeleccionados.size > 0) {
+      btnLimpiarRoles.classList.remove('hidden');
+      document.getElementById('buscador-container').style.display = 'block';
+      document.getElementById('resumen-bar').classList.remove('hidden');
+      document.getElementById('resumen-bar').classList.add('flex');
+      renderizarTareas();
+    } else {
+      btnLimpiarRoles.classList.add('hidden');
+      document.getElementById('buscador-container').style.display = 'none';
+      document.getElementById('resumen-bar').classList.add('hidden');
+      document.getElementById('resumen-bar').classList.remove('flex');
+      document.getElementById('contenedor-tareas').innerHTML = `
+        <div class="text-center py-14 px-6 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500">
+          <div class="text-4xl mb-3">👆</div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Ningún rol seleccionado</h3>
+          <p class="text-sm max-w-md mx-auto">Haz clic en uno o varios perfiles docentes de arriba para consultar tus plazos e instrucciones vigentes.</p>
+        </div>`;
+    }
   }
 
   /**
@@ -425,15 +463,15 @@
   function limpiarBusqueda() {
     const input = document.getElementById('input-busqueda');
     input.value = '';
-    renderizarTareas();
     input.focus();
+    renderizarTareas();
   }
 
   /**
    * Filtra, ordena y dibuja las tarjetas de instrucciones en pantalla
    */
   function renderizarTareas() {
-    if (!rolSeleccionado) return;
+    if (rolesSeleccionados.size === 0) return;
 
     const contenedor = document.getElementById('contenedor-tareas');
     const resumenTexto = document.getElementById('resumen-texto');
@@ -452,21 +490,25 @@
     hoy.setHours(0, 0, 0, 0);
     const msPorDia = 1000 * 60 * 60 * 24;
 
-    const rolBuscado = normalizar(rolSeleccionado);
+    const rolesBuscados = Array.from(rolesSeleccionados).map(r => normalizar(r));
 
-    // 1. Filtrado por visibilidad y rol
+    // 1. Filtrado por visibilidad y coincidencia con cualquiera de los roles activos
     let tareas = datosCSV.filter(f => {
       const keyMostrar = Object.keys(f).find(k => normalizar(k) === 'mostrar');
       const keyRol = Object.keys(f).find(k => normalizar(k) === 'rol');
       if (!keyMostrar || !keyRol) return false;
 
       const estaActivo = normalizar(f[keyMostrar]).startsWith('s');
-      const coincideRol = normalizar(f[keyRol]).includes(rolBuscado);
-      return estaActivo && coincideRol;
+      const valRolNormalizado = normalizar(f[keyRol]);
+      const coincideAlgunRol = rolesBuscados.some(rolBuscado => valRolNormalizado.includes(rolBuscado));
+      return estaActivo && coincideAlgunRol;
     });
 
-    // 2. Enriquecer objetos con claves normalizadas, fecha parseada e ID único
-    tareas = tareas.map(t => {
+    // 2. Enriquecer objetos y deduplicar si la misma instrucción aparece repetida
+    const vistos = new Set();
+    const tareasUnicas = [];
+
+    tareas.forEach(t => {
       const keyAccion = Object.keys(t).find(k => normalizar(k) === 'accion') || 'Acción';
       const keyFecha = Object.keys(t).find(k => normalizar(k) === 'fecha') || 'Fecha';
       const keyInstruccion = Object.keys(t).find(k => normalizar(k) === 'instruccion') || 'Instrucción';
@@ -475,20 +517,23 @@
       const accionVal = t[keyAccion] || 'Sin nombre';
       const fechaVal = t[keyFecha] || 'Sin fecha';
       const instruccionVal = t[keyInstruccion] || '';
-      const rolVal = t[keyRol] || rolSeleccionado;
+      const rolVal = t[keyRol] || Array.from(rolesSeleccionados).join(', ');
 
-      // ID determinista basado en rol + título para recordar si el docente la marcó como hecha
-      const idUnico = normalizar(`${rolSeleccionado}_${accionVal}`);
+      const idUnico = normalizar(`${accionVal}_${fechaVal}`);
+      if (vistos.has(idUnico)) return;
+      vistos.add(idUnico);
 
-      return {
+      tareasUnicas.push({
         accion: accionVal,
         fechaTexto: fechaVal,
         instruccion: instruccionVal,
         rol: rolVal,
         fechaObj: parseFecha(fechaVal),
         id: idUnico
-      };
+      });
     });
+
+    tareas = tareasUnicas;
 
     // 3. Filtrado por palabra clave en buscador
     if (terminoBusqueda) {
@@ -501,8 +546,8 @@
     // Calcular estadísticas antes de ocultar completadas
     const totalRol = tareas.length;
     const hechasCount = tareas.filter(t => tareasCompletadas.has(t.id)).length;
-    const nombreRolVisible = obtenerEtiquetaRol(rolSeleccionado);
-    resumenTexto.innerHTML = `Mostrando <strong>${totalRol}</strong> ${totalRol === 1 ? 'instrucción' : 'instrucciones'} para <strong>${escaparHTML(nombreRolVisible)}</strong> · <span class="text-emerald-700 font-semibold">${hechasCount} completadas</span>`;
+    const listaRolesTexto = Array.from(rolesSeleccionados).join(' + ');
+    resumenTexto.innerHTML = `Mostrando <strong>${totalRol}</strong> ${totalRol === 1 ? 'instrucción' : 'instrucciones'} para <strong>${escaparHTML(listaRolesTexto)}</strong> · <span class="text-emerald-700 font-semibold">${hechasCount} completadas</span>`;
 
     // 4. Ocultar completadas si el checkbox está activo
     if (ocultarCompletadas) {
@@ -515,7 +560,7 @@
         <div class="text-center py-12 px-6 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500">
           <div class="text-3xl mb-2">✨</div>
           <h3 class="text-base font-bold text-slate-800 mb-1">No hay instrucciones que mostrar</h3>
-          <p class="text-sm">No constan tareas pendientes con los filtros actuales para <strong>${escaparHTML(nombreRolVisible)}</strong>.</p>
+          <p class="text-sm">No constan tareas pendientes con los filtros actuales para <strong>${escaparHTML(listaRolesTexto)}</strong>.</p>
         </div>`;
       return;
     }
@@ -528,107 +573,110 @@
       return a.fechaObj.getTime() - b.fechaObj.getTime();
     });
 
-    // 6. Construir el HTML de todas las tarjetas
-    const htmlTarjetas = tareas.map(t => {
+    // 6. Construir HTML de las tarjetas
+    let htmlFinal = '';
+
+    tareas.forEach(t => {
       const estaHecha = tareasCompletadas.has(t.id);
-      let estadoPlazo = 'normal'; // 'caducada' | 'proxima' | 'normal'
+      let esRetraso = false;
+      let esProxima = false;
       let diasRestantes = null;
 
-      if (t.fechaObj && !estaHecha) {
+      if (t.fechaObj) {
         diasRestantes = Math.round((t.fechaObj.getTime() - hoy.getTime()) / msPorDia);
         if (diasRestantes < 0) {
-          estadoPlazo = 'caducada';
+          esRetraso = true;
         } else if (diasRestantes <= 5) {
-          estadoPlazo = 'proxima';
+          esProxima = true;
         }
       }
 
-      // Clases dinámicas según urgencia o estado completado
-      let borderClass = 'border-l-blue-600';
-      let cardOpacity = '';
+      // Clases dinámicas del borde izquierdo y estado completado
+      let bordeClase = 'border-l-blue-600';
       if (estaHecha) {
-        borderClass = 'border-l-emerald-500';
-        cardOpacity = 'opacity-75 bg-slate-50/80';
-      } else if (estadoPlazo === 'caducada') {
-        borderClass = 'border-l-red-600';
-      } else if (estadoPlazo === 'proxima') {
-        borderClass = 'border-l-amber-500';
+        bordeClase = 'border-l-emerald-500 opacity-75';
+      } else if (esRetraso) {
+        bordeClase = 'border-l-red-600';
+      } else if (esProxima) {
+        bordeClase = 'border-l-amber-500';
       }
 
       // Banner superior de aviso
-      let bannerAviso = '';
-      if (!estaHecha && estadoPlazo === 'caducada') {
-        const diasRetraso = Math.abs(diasRestantes);
-        bannerAviso = `
-          <div class="badge-caducada inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold text-white bg-red-600 mb-3">
-            ⚠️ PLAZO VENCIDO (hace ${diasRetraso} ${diasRetraso === 1 ? 'día' : 'días'})
+      let bannerAlerta = '';
+      if (!estaHecha && esRetraso) {
+        bannerAlerta = `
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-bold mb-3 badge-caducada">
+            ⚠️ ¡ATENCIÓN! Plazo vencido (hace ${Math.abs(diasRestantes)} ${Math.abs(diasRestantes) === 1 ? 'día' : 'días'})
           </div>`;
-      } else if (!estaHecha && estadoPlazo === 'proxima') {
-        const textoDias = diasRestantes === 0 ? '¡Vence HOY!' : `Vence en ${diasRestantes} ${diasRestantes === 1 ? 'día' : 'días'}`;
-        bannerAviso = `
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 mb-3">
+      } else if (!estaHecha && esProxima) {
+        const textoDias = diasRestantes === 0 ? '¡Vence hoy!' : `Vence en ${diasRestantes} ${diasRestantes === 1 ? 'día' : 'días'}`;
+        bannerAlerta = `
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold mb-3">
             ⏳ ${textoDias}
           </div>`;
       }
 
-      // Badge de fecha
-      let badgeFechaClass = 'bg-amber-50 text-amber-900 border-amber-200';
+      // Estilo del badge de fecha
+      let badgeFechaClase = 'bg-amber-50 text-amber-800 border-amber-200';
       if (estaHecha) {
-        badgeFechaClass = 'bg-slate-100 text-slate-500 border-slate-200';
-      } else if (estadoPlazo === 'caducada') {
-        badgeFechaClass = 'bg-red-100 text-red-800 border-red-300 font-bold';
+        badgeFechaClase = 'bg-slate-100 text-slate-500 border-slate-200';
+      } else if (esRetraso) {
+        badgeFechaClase = 'bg-red-600 text-white border-red-700 font-bold';
+      } else if (esProxima) {
+        badgeFechaClase = 'bg-amber-100 text-amber-900 border-amber-300 font-bold';
       }
 
-      const textoInstrucciones = autoLinkifySeguro(t.instruccion);
+      const idEscapado = t.id.replace(/'/g, "\\'");
 
-      return `
-        <article class="bg-white rounded-2xl border border-slate-200 border-l-4 ${borderClass} ${cardOpacity} p-5 sm:p-6 shadow-sm transition-all duration-200">
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-            <div class="flex-1">
-              ${bannerAviso}
-              <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug ${estaHecha ? 'line-through text-slate-500' : ''}">
-                ${estaHecha ? '✅' : '📌'} ${escaparHTML(t.accion)}
-              </h2>
-            </div>
+      htmlFinal += `
+        <article class="bg-white rounded-2xl border border-slate-200/90 border-l-4 ${bordeClase} p-5 sm:p-6 shadow-sm hover:shadow-md transition-all">
+          ${bannerAlerta}
+          
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug ${estaHecha ? 'line-through text-slate-400' : ''}">
+              📌 ${escaparHTML(t.accion)}
+            </h2>
 
-            <!-- Botón para marcar como hecha -->
             <button 
               type="button" 
-              onclick="toggleTareaHecha('${t.id.replace(/'/g, "\\'")}')"
-              class="self-start shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+              onclick="toggleTareaHecha('${idEscapado}')"
+              class="self-start shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
                 estaHecha 
                   ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' 
                   : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900'
               }"
-              title="Marcar o desmarcar esta tarea en tu navegador"
             >
-              ${estaHecha ? '✓ Completada' : '○ Marcar hecha'}
+              ${estaHecha ? '✅ Completada' : '⬜ Marcar como hecha'}
             </button>
           </div>
 
-          <div class="flex flex-wrap gap-2 mt-3 mb-4">
+          <div class="flex flex-wrap gap-2 mb-4">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-100">
               👤 ${escaparHTML(t.rol)}
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${badgeFechaClass}">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${badgeFechaClase}">
               📅 Fecha límite: ${escaparHTML(t.fechaTexto)}
             </span>
           </div>
 
-          <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-4 text-sm sm:text-[15px] text-slate-700 whitespace-pre-wrap leading-relaxed">${textoInstrucciones}</div>
+          <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4 text-sm sm:text-base text-slate-700 whitespace-pre-wrap leading-relaxed">
+            ${formatearInstrucciones(t.instruccion)}
+          </div>
         </article>
       `;
-    }).join('');
+    });
 
-    contenedor.innerHTML = htmlTarjetas;
+    contenedor.innerHTML = htmlFinal;
   }
 
   // Inicialización al cargar la página
   window.addEventListener('DOMContentLoaded', () => {
     try {
-      const rolGuardado = localStorage.getItem(STORAGE_KEY_ROL);
-      if (rolGuardado) {
-        seleccionarRol(rolGuardado, true);
+      const rolesGuardados = JSON.parse(localStorage.getItem(STORAGE_KEY_ROLES) || '[]');
+      if (Array.isArray(rolesGuardados) && rolesGuardados.length > 0) {
+        rolesGuardados.forEach(r => rolesSeleccionados.add(r));
+        document.getElementById('badge-rol-guardado').classList.remove('hidden');
+        guardarYActualizarRoles();
       }
     } catch (e) {}
     
