@@ -13,20 +13,27 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    /* Animación de pulso urgente más elegante y menos agresiva para la vista */
+    /* Animación de parpadeo llamativa de rojo a amarillo para plazos vencidos */
     @keyframes pulsoUrgente {
       0%, 100% {
         background-color: #dc2626;
-        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5);
+        color: #ffffff;
+        border-color: #991b1b;
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.65);
+        transform: scale(1);
       }
       50% {
-        background-color: #b91c1c;
-        box-shadow: 0 0 12px 2px rgba(220, 38, 38, 0.35);
+        background-color: #facc15;
+        color: #7f1d1d;
+        border-color: #eab308;
+        box-shadow: 0 0 14px 3px rgba(250, 204, 21, 0.75);
+        transform: scale(1.03);
       }
     }
 
     .badge-caducada {
-      animation: pulsoUrgente 1.8s infinite ease-in-out;
+      animation: pulsoUrgente 1.1s infinite ease-in-out;
+      border-width: 1.5px;
     }
 
     /* Estilo suave para el scroll */
@@ -236,15 +243,48 @@
   }
 
   /**
-   * Escapa el texto y convierte URLs http/https en enlaces clicables seguros
+   * Renderiza de forma segura tanto instrucciones con formato HTML (provenientes de editores enriquecidos)
+   * como texto plano con enlaces sueltos.
    */
   function formatearInstrucciones(texto) {
     if (!texto) return '';
-    const seguro = escaparHTML(texto);
+    const str = String(texto).trim();
+
+    // Comprobar si el contenido incluye etiquetas HTML reales (ej. <p>, <span>, <a>, <br>, <strong>...)
+    const contieneHTML = /<(p|div|span|a|br|b|strong|i|em|u|ul|ol|li|h[1-6])\b[^>]*>/i.test(str);
+
+    if (contieneHTML) {
+      // Saneamiento seguro mediante DOMParser para conservar estilos y enlaces pero bloquear scripts/eventos
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(str, 'text/html');
+
+      // Eliminar etiquetas potencialmente peligrosas
+      doc.querySelectorAll('script, iframe, object, embed, form, style').forEach(el => el.remove());
+
+      // Limpiar atributos de eventos (onload, onclick...) y asegurar target="_blank" en enlaces
+      doc.body.querySelectorAll('*').forEach(el => {
+        Array.from(el.attributes).forEach(attr => {
+          if (attr.name.toLowerCase().startsWith('on') || attr.value.toLowerCase().trim().startsWith('javascript:')) {
+            el.removeAttribute(attr.name);
+          }
+        });
+        if (el.tagName === 'A') {
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer');
+          el.classList.add('underline', 'font-semibold');
+        }
+      });
+
+      return `<div class="instruccion-html space-y-2 leading-relaxed">${doc.body.innerHTML}</div>`;
+    }
+
+    // Si es texto plano sin etiquetas HTML, escapar y convertir URLs http/https en enlaces clicables
+    const seguro = escaparHTML(str);
     const regexUrl = /(https?:\/\/[^\s<]+)/g;
-    return seguro.replace(regexUrl, url => 
+    const conEnlaces = seguro.replace(regexUrl, url => 
       `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 font-semibold underline break-all">${url}</a>`
     );
+    return `<div class="whitespace-pre-wrap leading-relaxed">${conEnlaces}</div>`;
   }
 
   /**
@@ -631,21 +671,21 @@
       }
 
       // Clases dinámicas del borde izquierdo y estado completado
-      let bordeClase = 'border-l-blue-600';
+      let bordeClase = 'border-l-blue-600 bg-white';
       if (estaHecha) {
-        bordeClase = 'border-l-emerald-500 opacity-75';
+        bordeClase = 'border-l-emerald-500 bg-white opacity-75';
       } else if (esRetraso) {
-        bordeClase = 'border-l-red-600';
+        bordeClase = 'border-l-red-600 bg-red-50/40 ring-1 ring-red-200';
       } else if (esProxima) {
-        bordeClase = 'border-l-amber-500';
+        bordeClase = 'border-l-amber-500 bg-white';
       }
 
       // Banner superior de aviso
       let bannerAlerta = '';
       if (!estaHecha && esRetraso) {
         bannerAlerta = `
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-bold mb-3 badge-caducada">
-            <span class="emoji-icon">⚠️</span> ¡ATENCIÓN! Plazo vencido (hace ${Math.abs(diasRestantes)} ${Math.abs(diasRestantes) === 1 ? 'día' : 'días'})
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 text-white text-xs sm:text-sm font-extrabold mb-3 badge-caducada tracking-wide">
+            <span class="emoji-icon">🚨</span> ¡ATENCIÓN! Plazo vencido (hace ${Math.abs(diasRestantes)} ${Math.abs(diasRestantes) === 1 ? 'día' : 'días'})
           </div>`;
       } else if (!estaHecha && esProxima) {
         const textoDias = diasRestantes === 0
@@ -672,7 +712,7 @@
       const idEscapado = t.id.replace(/'/g, "\\'");
 
       htmlFinal += `
-        <article class="bg-white rounded-2xl border border-slate-200/90 border-l-4 ${bordeClase} p-5 sm:p-6 shadow-sm hover:shadow-md transition-all">
+        <article class="rounded-2xl border border-slate-200/90 border-l-4 ${bordeClase} p-5 sm:p-6 shadow-sm hover:shadow-md transition-all">
           ${bannerAlerta}
           
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
@@ -702,7 +742,7 @@
             </span>
           </div>
 
-          <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4 text-sm sm:text-base text-slate-700 whitespace-pre-wrap leading-relaxed">
+          <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4 text-sm sm:text-base text-slate-700">
             ${formatearInstrucciones(t.instruccion)}
           </div>
         </article>
