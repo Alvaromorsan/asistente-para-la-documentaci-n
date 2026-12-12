@@ -84,22 +84,22 @@
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
       <div>
         <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
-          1. Selecciona tu rol o roles docentes (máx. 3)
+          1. Selecciona tu rol o roles docentes <span class="whitespace-nowrap">(máx. 3)</span>
         </h2>
-        <p class="text-xs text-slate-400 mt-0.5">Puedes combinar hasta tres perfiles a la vez (ej. Profesor, Tutor y Jefe de Dept.)</p>
+        <p class="text-xs text-slate-400 mt-0.5">Puedes combinar hasta tres perfiles a la vez (ej. Profesor/a, Tutor/a y Jefe/a de Dept.)</p>
       </div>
-      <div class="flex items-center gap-2">
-        <span id="contador-roles" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="contador-roles" class="whitespace-nowrap text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
           0 / 3 seleccionados
         </span>
-        <span id="badge-rol-guardado" class="hidden text-xs text-blue-600 font-medium bg-blue-50 px-2.5 py-1 rounded-full">
+        <span id="badge-rol-guardado" class="hidden whitespace-nowrap text-xs text-blue-600 font-medium bg-blue-50 px-2.5 py-1 rounded-full">
           <span class="emoji-icon">💾</span> Roles recordados
         </span>
         <button 
           type="button" 
           id="btn-limpiar-roles" 
           onclick="limpiarRoles()" 
-          class="hidden text-xs text-slate-500 hover:text-red-600 font-semibold bg-slate-100 hover:bg-red-50 px-2.5 py-1 rounded-lg transition-colors"
+          class="hidden whitespace-nowrap text-xs text-slate-500 hover:text-red-600 font-semibold bg-slate-100 hover:bg-red-50 px-2.5 py-1 rounded-lg transition-colors"
         >
           ✕ Limpiar
         </button>
@@ -113,32 +113,32 @@
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5" id="grid-roles">
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Profesor (ESO)" onclick="toggleRol('Profesor (ESO)')">
-        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">📋</span><span class="truncate">Profesor (ESO)</span></span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Profesor/a (ESO)" onclick="toggleRol('Profesor/a (ESO)')">
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">📋</span><span class="truncate">Profesor/a (ESO)</span></span>
         <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Profesor (FP)" onclick="toggleRol('Profesor (FP)')">
-        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🛠️</span><span class="truncate">Profesor (FP)</span></span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Profesor/a (FP)" onclick="toggleRol('Profesor/a (FP)')">
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🛠️</span><span class="truncate">Profesor/a (FP)</span></span>
         <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Jefe de Departamento" onclick="toggleRol('Jefe de Departamento')">
-        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🗂️</span><span class="truncate">Jefe de Departamento</span></span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Jefe/a de Departamento" onclick="toggleRol('Jefe/a de Departamento')">
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🗂️</span><span class="truncate">Jefe/a de Departamento</span></span>
         <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Tutor (ESO)" onclick="toggleRol('Tutor (ESO)')">
-        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🎓</span><span class="truncate">Tutor (ESO)</span></span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Tutor/a (ESO)" onclick="toggleRol('Tutor/a (ESO)')">
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🎓</span><span class="truncate">Tutor/a (ESO)</span></span>
         <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Tutor (FP)" onclick="toggleRol('Tutor (FP)')">
-        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">💼</span><span class="truncate">Tutor (FP)</span></span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Tutor/a (FP)" onclick="toggleRol('Tutor/a (FP)')">
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">💼</span><span class="truncate">Tutor/a (FP)</span></span>
         <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Orientador" onclick="toggleRol('Orientador')">
-        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🧭</span><span class="truncate">Orientador</span></span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Orientador/a" onclick="toggleRol('Orientador/a')">
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🧭</span><span class="truncate">Orientador/a</span></span>
         <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
-      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Jefe del DACE" onclick="toggleRol('Jefe del DACE')">
-        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🎭</span><span class="truncate">Jefe del DACE</span></span>
+      <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Jefe/a del DACE" onclick="toggleRol('Jefe/a del DACE')">
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🎭</span><span class="truncate">Jefe/a del DACE</span></span>
         <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
     </div>
@@ -212,7 +212,7 @@
   const STORAGE_KEY_HECHAS = 'ies_jdr_tareas_completadas';
   const STORAGE_KEY_VERSION = 'ies_jdr_app_version';
   // Incrementa este número (ej. '2.2', '2.3') cada vez que subas cambios visuales a GitHub
-  const APP_VERSION = '2.1';
+  const APP_VERSION = '2.2';
   const MAX_ROLES = 3;
 
   // Si el móvil tenía cargada una versión anterior de la web, fuerza una recarga limpia automática
@@ -504,8 +504,8 @@
     if (contador) {
       contador.textContent = `${rolesSeleccionados.size} / ${MAX_ROLES} seleccionados`;
       contador.className = rolesSeleccionados.size === MAX_ROLES
-        ? 'text-xs font-semibold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full'
-        : 'text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full';
+        ? 'whitespace-nowrap text-xs font-semibold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full'
+        : 'whitespace-nowrap text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full';
     }
 
     document.querySelectorAll('.btn-rol').forEach(btn => {
@@ -597,7 +597,13 @@
     hoy.setHours(0, 0, 0, 0);
     const msPorDia = 1000 * 60 * 60 * 24;
 
-    const rolesBuscados = Array.from(rolesSeleccionados).map(r => normalizar(r));
+    // Genera variantes con y sin "/a" para coincidir siempre con lo escrito en Google Sheets
+    const expandirVariantesRol = (rol) => {
+      const base = normalizar(rol);
+      const sinBarra = base.replace(/\/a\b/g, '');
+      return [base, sinBarra];
+    };
+    const variantesBuscadas = Array.from(rolesSeleccionados).flatMap(expandirVariantesRol);
 
     // 1. Filtrado por visibilidad y coincidencia con cualquiera de los roles activos
     let tareas = datosCSV.filter(f => {
@@ -607,7 +613,7 @@
 
       const estaActivo = normalizar(f[keyMostrar]).startsWith('s');
       const valRolNormalizado = normalizar(f[keyRol]);
-      const coincideAlgunRol = rolesBuscados.some(rolBuscado => valRolNormalizado.includes(rolBuscado));
+      const coincideAlgunRol = variantesBuscadas.some(variante => valRolNormalizado.includes(variante));
       return estaActivo && coincideAlgunRol;
     });
 
@@ -781,10 +787,28 @@
   window.addEventListener('DOMContentLoaded', () => {
     try {
       const rolesGuardados = JSON.parse(localStorage.getItem(STORAGE_KEY_ROLES) || '[]');
+      const rolesDisponibles = new Set(Array.from(document.querySelectorAll('.btn-rol')).map(b => b.getAttribute('data-rol')));
+      const migracionRoles = {
+        'Profesor (ESO)': 'Profesor/a (ESO)',
+        'Profesor (FP)': 'Profesor/a (FP)',
+        'Jefe de Departamento': 'Jefe/a de Departamento',
+        'Tutor (ESO)': 'Tutor/a (ESO)',
+        'Tutor (FP)': 'Tutor/a (FP)',
+        'Orientador': 'Orientador/a',
+        'Jefe del DACE': 'Jefe/a del DACE'
+      };
+
       if (Array.isArray(rolesGuardados) && rolesGuardados.length > 0) {
-        rolesGuardados.slice(0, MAX_ROLES).forEach(r => rolesSeleccionados.add(r));
-        document.getElementById('badge-rol-guardado').classList.remove('hidden');
-        guardarYActualizarRoles();
+        rolesGuardados
+          .map(r => migracionRoles[r] || r)
+          .filter(r => rolesDisponibles.has(r))
+          .slice(0, MAX_ROLES)
+          .forEach(r => rolesSeleccionados.add(r));
+
+        if (rolesSeleccionados.size > 0) {
+          document.getElementById('badge-rol-guardado').classList.remove('hidden');
+          guardarYActualizarRoles();
+        }
       }
     } catch (e) {}
     
