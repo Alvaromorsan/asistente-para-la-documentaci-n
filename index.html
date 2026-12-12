@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Evita que los navegadores móviles guarden versiones antiguas de la aplicación en caché -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Asistente de Instrucciones - IES Doctora Josefa de los Reyes</title>
   <!-- Tailwind CSS para un diseño moderno, limpio y 100% responsivo -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -206,11 +210,29 @@
   // Claves para almacenamiento local en el navegador del docente
   const STORAGE_KEY_ROLES = 'ies_jdr_roles_seleccionados';
   const STORAGE_KEY_HECHAS = 'ies_jdr_tareas_completadas';
+  const STORAGE_KEY_VERSION = 'ies_jdr_app_version';
+  // Incrementa este número (ej. '2.2', '2.3') cada vez que subas cambios visuales a GitHub
+  const APP_VERSION = '2.1';
+  const MAX_ROLES = 3;
+
+  // Si el móvil tenía cargada una versión anterior de la web, fuerza una recarga limpia automática
+  (function verificarVersionApp() {
+    try {
+      const versionGuardada = localStorage.getItem(STORAGE_KEY_VERSION);
+      if (versionGuardada && versionGuardada !== APP_VERSION) {
+        localStorage.setItem(STORAGE_KEY_VERSION, APP_VERSION);
+        const url = new URL(window.location.href);
+        url.searchParams.set('v', APP_VERSION);
+        window.location.replace(url.toString());
+      } else {
+        localStorage.setItem(STORAGE_KEY_VERSION, APP_VERSION);
+      }
+    } catch (e) {}
+  })();
 
   let datosCSV = [];
   let rolesSeleccionados = new Set();
   let tareasCompletadas = new Set();
-  const MAX_ROLES = 3;
 
   // Cargar tareas marcadas como hechas desde localStorage
   try {
@@ -230,7 +252,7 @@
   }
 
   /**
-   * Escapa caracteres HTML peligrosos para prevenir XSS al renderizar datos del CSV
+   * Escapa caracteres HTML peligrosos para prevenir XSS al renderizar texto plano
    */
   function escaparHTML(texto) {
     if (!texto) return '';
@@ -243,48 +265,58 @@
   }
 
   /**
-   * Renderiza de forma segura tanto instrucciones con formato HTML (provenientes de editores enriquecidos)
-   * como texto plano con enlaces sueltos.
+   * Detecta si el texto de la hoja de cálculo contiene etiquetas HTML enriquecidas
    */
-  function formatearInstrucciones(texto) {
-    if (!texto) return '';
-    const str = String(texto).trim();
+  function contieneHTML(texto) {
+    if (!texto) return false;
+    return /<\/?[a-z][\s\S]*>/i.test(texto);
+  }
 
-    // Comprobar si el contenido incluye etiquetas HTML reales (ej. <p>, <span>, <a>, <br>, <strong>...)
-    const contieneHTML = /<(p|div|span|a|br|b|strong|i|em|u|ul|ol|li|h[1-6])\b[^>]*>/i.test(str);
+  /**
+   * Sanea contenido HTML de la hoja de cálculo eliminando scripts/eventos peligrosos
+   * pero conservando etiquetas de formato (<p>, <span>, <a>, <strong>, <ul>, etc.) y entidades (&aacute;)
+   */
+  function sanearHTML(htmlSucio) {
+    const template = document.createElement('template');
+    template.innerHTML = htmlSucio;
 
-    if (contieneHTML) {
-      // Saneamiento seguro mediante DOMParser para conservar estilos y enlaces pero bloquear scripts/eventos
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(str, 'text/html');
+    // Eliminar etiquetas potencialmente peligrosas
+    const etiquetasProhibidas = template.content.querySelectorAll('script, iframe, object, embed, form, input, style, link, meta');
+    etiquetasProhibidas.forEach(el => el.remove());
 
-      // Eliminar etiquetas potencialmente peligrosas
-      doc.querySelectorAll('script, iframe, object, embed, form, style').forEach(el => el.remove());
-
-      // Limpiar atributos de eventos (onload, onclick...) y asegurar target="_blank" en enlaces
-      doc.body.querySelectorAll('*').forEach(el => {
-        Array.from(el.attributes).forEach(attr => {
-          if (attr.name.toLowerCase().startsWith('on') || attr.value.toLowerCase().trim().startsWith('javascript:')) {
-            el.removeAttribute(attr.name);
-          }
-        });
-        if (el.tagName === 'A') {
-          el.setAttribute('target', '_blank');
-          el.setAttribute('rel', 'noopener noreferrer');
-          el.classList.add('underline', 'font-semibold');
+    // Limpiar atributos de eventos (onclick, onerror, etc.) y reforzar enlaces seguros
+    template.content.querySelectorAll('*').forEach(el => {
+      Array.from(el.attributes).forEach(attr => {
+        const nombre = attr.name.toLowerCase();
+        const valor = attr.value.toLowerCase().trim();
+        if (nombre.startsWith('on') || valor.startsWith('javascript:')) {
+          el.removeAttribute(attr.name);
         }
       });
 
-      return `<div class="instruccion-html space-y-2 leading-relaxed">${doc.body.innerHTML}</div>`;
-    }
+      if (el.tagName === 'A') {
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener noreferrer');
+        el.classList.add('underline', 'break-words');
+      }
+    });
 
-    // Si es texto plano sin etiquetas HTML, escapar y convertir URLs http/https en enlaces clicables
-    const seguro = escaparHTML(str);
+    return template.innerHTML;
+  }
+
+  /**
+   * Formatea las instrucciones respetando tanto celdas con HTML enriquecido como texto plano
+   */
+  function formatearInstrucciones(texto) {
+    if (!texto) return '';
+    if (contieneHTML(texto)) {
+      return sanearHTML(texto);
+    }
+    const seguro = escaparHTML(texto);
     const regexUrl = /(https?:\/\/[^\s<]+)/g;
-    const conEnlaces = seguro.replace(regexUrl, url => 
+    return seguro.replace(regexUrl, url => 
       `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 font-semibold underline break-all">${url}</a>`
     );
-    return `<div class="whitespace-pre-wrap leading-relaxed">${conEnlaces}</div>`;
   }
 
   /**
@@ -429,7 +461,7 @@
   }
 
   /**
-   * Activa o desactiva un rol en la selección múltiple (máximo 3 roles) y guarda la preferencia
+   * Activa o desactiva un rol respetando el límite máximo de 3 roles simultáneos
    */
   function toggleRol(nombreRol) {
     const avisoMax = document.getElementById('aviso-max-roles');
@@ -468,15 +500,13 @@
       localStorage.setItem(STORAGE_KEY_ROLES, JSON.stringify(Array.from(rolesSeleccionados)));
     } catch (e) {}
 
-    const contadorEl = document.getElementById('contador-roles');
-    if (contadorEl) {
-      contadorEl.textContent = `${rolesSeleccionados.size} / ${MAX_ROLES} seleccionados`;
-      contadorEl.className = rolesSeleccionados.size > 0
-        ? 'text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full'
+    const contador = document.getElementById('contador-roles');
+    if (contador) {
+      contador.textContent = `${rolesSeleccionados.size} / ${MAX_ROLES} seleccionados`;
+      contador.className = rolesSeleccionados.size === MAX_ROLES
+        ? 'text-xs font-semibold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full'
         : 'text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full';
     }
-
-    const limiteAlcanzado = rolesSeleccionados.size >= MAX_ROLES;
 
     document.querySelectorAll('.btn-rol').forEach(btn => {
       const rolBtn = btn.getAttribute('data-rol');
@@ -490,8 +520,7 @@
           indicator.className = 'check-indicator text-xs font-bold opacity-100 shrink-0 ml-2';
         }
       } else {
-        const opacidadExtra = limiteAlcanzado ? 'opacity-60' : '';
-        btn.className = `btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left ${opacidadExtra}`;
+        btn.className = 'btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left';
         if (indicator) {
           indicator.textContent = '○';
           indicator.className = 'check-indicator text-xs opacity-40 shrink-0 ml-2';
@@ -665,36 +694,31 @@
         if (diasRestantes < 0) {
           esRetraso = true;
         } else if (diasRestantes <= 7) {
-          // Aviso preventivo cuando falta una semana o menos para expirar
           esProxima = true;
         }
       }
 
-      // Clases dinámicas del borde izquierdo y estado completado
-      let bordeClase = 'border-l-blue-600 bg-white';
+      // Clases dinámicas de la tarjeta y borde izquierdo según estado
+      let tarjetaClase = 'bg-white border-slate-200/90 border-l-blue-600';
       if (estaHecha) {
-        bordeClase = 'border-l-emerald-500 bg-white opacity-75';
+        tarjetaClase = 'bg-white border-slate-200/90 border-l-emerald-500 opacity-75';
       } else if (esRetraso) {
-        bordeClase = 'border-l-red-600 bg-red-50/40 ring-1 ring-red-200';
+        tarjetaClase = 'bg-red-50/40 border-red-300 border-l-red-600 ring-1 ring-red-200';
       } else if (esProxima) {
-        bordeClase = 'border-l-amber-500 bg-white';
+        tarjetaClase = 'bg-white border-amber-200 border-l-amber-500';
       }
 
       // Banner superior de aviso
       let bannerAlerta = '';
       if (!estaHecha && esRetraso) {
         bannerAlerta = `
-          <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 text-white text-xs sm:text-sm font-extrabold mb-3 badge-caducada tracking-wide">
-            <span class="emoji-icon">🚨</span> ¡ATENCIÓN! Plazo vencido (hace ${Math.abs(diasRestantes)} ${Math.abs(diasRestantes) === 1 ? 'día' : 'días'})
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold tracking-wide uppercase mb-3 badge-caducada">
+            <span class="emoji-icon">🚨</span> ¡PLAZO VENCIDO! (hace ${Math.abs(diasRestantes)} ${Math.abs(diasRestantes) === 1 ? 'día' : 'días'})
           </div>`;
       } else if (!estaHecha && esProxima) {
-        const textoDias = diasRestantes === 0
-          ? '¡Vence hoy!'
-          : diasRestantes === 7
-            ? 'Vence en 1 semana'
-            : `Vence en ${diasRestantes} ${diasRestantes === 1 ? 'día' : 'días'}`;
+        const textoDias = diasRestantes === 0 ? '¡Vence hoy!' : `Menos de una semana (vence en ${diasRestantes} ${diasRestantes === 1 ? 'día' : 'días'})`;
         bannerAlerta = `
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500 text-white shadow-sm text-xs font-bold mb-3">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold mb-3">
             <span class="emoji-icon">⏳</span> ${textoDias}
           </div>`;
       }
@@ -710,9 +734,10 @@
       }
 
       const idEscapado = t.id.replace(/'/g, "\\'");
+      const esHTML = contieneHTML(t.instruccion);
 
       htmlFinal += `
-        <article class="rounded-2xl border border-slate-200/90 border-l-4 ${bordeClase} p-5 sm:p-6 shadow-sm hover:shadow-md transition-all">
+        <article class="rounded-2xl border border-l-4 ${tarjetaClase} p-5 sm:p-6 shadow-sm hover:shadow-md transition-all">
           ${bannerAlerta}
           
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
@@ -729,7 +754,7 @@
                   : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900'
               }"
             >
-              ${estaHecha ? '<span class="emoji-icon">✅</span> Completada' : '<span class="emoji-icon">⬜</span> Marcar como hecha'}
+              <span class="emoji-icon">${estaHecha ? '✅' : '⬜'}</span> ${estaHecha ? 'Completada' : 'Marcar como hecha'}
             </button>
           </div>
 
@@ -742,7 +767,7 @@
             </span>
           </div>
 
-          <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4 text-sm sm:text-base text-slate-700">
+          <div class="bg-slate-50/90 border border-slate-200/70 rounded-xl p-4 text-sm sm:text-base text-slate-700 ${esHTML ? 'whitespace-normal space-y-2' : 'whitespace-pre-wrap'} leading-relaxed">
             ${formatearInstrucciones(t.instruccion)}
           </div>
         </article>
@@ -757,7 +782,7 @@
     try {
       const rolesGuardados = JSON.parse(localStorage.getItem(STORAGE_KEY_ROLES) || '[]');
       if (Array.isArray(rolesGuardados) && rolesGuardados.length > 0) {
-        rolesGuardados.forEach(r => rolesSeleccionados.add(r));
+        rolesGuardados.slice(0, MAX_ROLES).forEach(r => rolesSeleccionados.add(r));
         document.getElementById('badge-rol-guardado').classList.remove('hidden');
         guardarYActualizarRoles();
       }
