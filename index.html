@@ -33,45 +33,56 @@
     html {
       scroll-behavior: smooth;
     }
+
+    /* Garantiza renderizado consistente de emojis en iOS, Android y Escritorio */
+    .emoji-icon {
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      font-style: normal;
+      line-height: 1;
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen py-6 px-4 sm:px-6">
+<body class="bg-slate-50 text-slate-900 min-h-screen py-6 px-3 sm:px-6">
 
 <div class="max-w-4xl mx-auto">
   
   <!-- CABECERA INSTITUCIONAL -->
-  <header class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 text-white p-5 sm:p-8 rounded-2xl shadow-lg mb-6 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-4 sm:gap-5 text-center sm:text-left">
+  <header class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 text-white p-4 sm:p-8 rounded-2xl shadow-lg mb-6 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-3 sm:gap-5 text-center sm:text-left">
     <img 
       src="logo.png" 
       alt="Logo IES Doctora Josefa de los Reyes" 
       class="h-14 sm:h-20 w-auto object-contain bg-white/15 p-2 rounded-xl backdrop-blur-sm shrink-0" 
       onerror="this.style.display='none'"
     >
-    <div class="flex-1 min-w-0">
-      <div class="inline-block px-2.5 py-0.5 mb-1.5 text-xs font-semibold tracking-wider uppercase bg-blue-950/40 text-blue-100 rounded-full border border-blue-400/30">
+    <div class="w-full flex-1 min-w-0">
+      <div class="inline-block px-2.5 py-0.5 mb-1.5 text-[11px] sm:text-xs font-semibold tracking-wider uppercase bg-blue-950/40 text-blue-100 rounded-full border border-blue-400/30">
         Portal Docente
       </div>
-      <h1 class="text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-tight">
+      <!-- Tamaño fluido en móvil (4.2vw) para que quepa siempre en una sola línea sin desbordar -->
+      <h1 class="text-[4.2vw] sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-tight whitespace-nowrap">
         IES Doctora Josefa de los Reyes
       </h1>
-      <p class="text-blue-100 text-xs sm:text-base mt-1 font-normal">
+      <p class="text-blue-100 text-xs sm:text-base mt-1.5 font-normal">
         Asistente virtual del profesorado para plazos y entrega de documentación
       </p>
     </div>
   </header>
 
   <!-- SELECTOR DE ROLES (MULTISELECCIÓN) -->
-  <section class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 mb-5">
+  <section class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 mb-5">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
       <div>
         <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
-          1. Selecciona tu rol o roles docentes
+          1. Selecciona tu rol o roles docentes (máx. 3)
         </h2>
-        <p class="text-xs text-slate-400 mt-0.5">Puedes activar varios a la vez (ej. Profesor y Tutor)</p>
+        <p class="text-xs text-slate-400 mt-0.5">Puedes combinar hasta tres perfiles a la vez (ej. Profesor, Tutor y Jefe de Dept.)</p>
       </div>
       <div class="flex items-center gap-2">
+        <span id="contador-roles" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+          0 / 3 seleccionados
+        </span>
         <span id="badge-rol-guardado" class="hidden text-xs text-blue-600 font-medium bg-blue-50 px-2.5 py-1 rounded-full">
-          💾 Roles recordados
+          <span class="emoji-icon">💾</span> Roles recordados
         </span>
         <button 
           type="button" 
@@ -79,39 +90,45 @@
           onclick="limpiarRoles()" 
           class="hidden text-xs text-slate-500 hover:text-red-600 font-semibold bg-slate-100 hover:bg-red-50 px-2.5 py-1 rounded-lg transition-colors"
         >
-          ✕ Limpiar selección
+          ✕ Limpiar
         </button>
       </div>
     </div>
 
+    <!-- Aviso no intrusivo si intenta elegir más de 3 roles -->
+    <div id="aviso-max-roles" class="hidden mb-3 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium flex items-center justify-between">
+      <span><span class="emoji-icon">ℹ️</span> Puedes seleccionar un máximo de <strong>3 roles a la vez</strong>. Desmarca uno si deseas cambiarlo.</span>
+      <button type="button" onclick="document.getElementById('aviso-max-roles').classList.add('hidden')" class="text-amber-600 hover:text-amber-900 font-bold ml-2">✕</button>
+    </div>
+
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5" id="grid-roles">
       <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Profesor (ESO)" onclick="toggleRol('Profesor (ESO)')">
-        <span class="flex items-center gap-2"><span>📋</span> Profesor (ESO)</span>
-        <span class="check-indicator text-xs opacity-40">○</span>
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">📋</span><span class="truncate">Profesor (ESO)</span></span>
+        <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
       <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Profesor (FP)" onclick="toggleRol('Profesor (FP)')">
-        <span class="flex items-center gap-2"><span>🛠️</span> Profesor (FP)</span>
-        <span class="check-indicator text-xs opacity-40">○</span>
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🛠️</span><span class="truncate">Profesor (FP)</span></span>
+        <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
       <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Jefe de Departamento" onclick="toggleRol('Jefe de Departamento')">
-        <span class="flex items-center gap-2"><span>🗂️</span> Jefe de Departamento</span>
-        <span class="check-indicator text-xs opacity-40">○</span>
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🗂️</span><span class="truncate">Jefe de Departamento</span></span>
+        <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
       <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Tutor (ESO)" onclick="toggleRol('Tutor (ESO)')">
-        <span class="flex items-center gap-2"><span>🎓</span> Tutor (ESO)</span>
-        <span class="check-indicator text-xs opacity-40">○</span>
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🎓</span><span class="truncate">Tutor (ESO)</span></span>
+        <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
       <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Tutor (FP)" onclick="toggleRol('Tutor (FP)')">
-        <span class="flex items-center gap-2"><span>💼</span> Tutor (FP)</span>
-        <span class="check-indicator text-xs opacity-40">○</span>
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">💼</span><span class="truncate">Tutor (FP)</span></span>
+        <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
       <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Orientador" onclick="toggleRol('Orientador')">
-        <span class="flex items-center gap-2"><span>🧭</span> Orientador</span>
-        <span class="check-indicator text-xs opacity-40">○</span>
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🧭</span><span class="truncate">Orientador</span></span>
+        <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
       <button type="button" class="btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left" data-rol="Jefe del DACE" onclick="toggleRol('Jefe del DACE')">
-        <span class="flex items-center gap-2"><span>🎭</span> Jefe del DACE</span>
-        <span class="check-indicator text-xs opacity-40">○</span>
+        <span class="flex items-center gap-2.5 min-w-0"><span class="emoji-icon shrink-0 text-base">🎭</span><span class="truncate">Jefe del DACE</span></span>
+        <span class="check-indicator text-xs opacity-40 shrink-0 ml-2">○</span>
       </button>
     </div>
   </section>
@@ -120,7 +137,7 @@
   <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-5 px-1">
     <!-- Buscador rápido -->
     <div class="relative flex-1 max-w-md" id="buscador-container" style="display: none;">
-      <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">🔍</span>
+      <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none emoji-icon">🔍</span>
       <input 
         type="text" 
         id="input-busqueda" 
@@ -145,7 +162,7 @@
         onclick="cargarDatos(true)" 
         class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-blue-50 text-blue-600 font-semibold rounded-lg border border-slate-200 hover:border-blue-200 shadow-sm transition-colors"
       >
-        <span id="icono-sync">🔄</span> Actualizar
+        <span id="icono-sync" class="emoji-icon">🔄</span> Actualizar
       </button>
     </div>
   </div>
@@ -162,7 +179,7 @@
   <!-- CONTENEDOR PRINCIPAL DE TAREAS -->
   <main id="contenedor-tareas" class="space-y-4">
     <div class="text-center py-14 px-6 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500">
-      <div class="text-4xl mb-3">👆</div>
+      <div class="text-4xl mb-3 emoji-icon">👆</div>
       <h3 class="text-lg font-bold text-slate-800 mb-1">Ningún rol seleccionado</h3>
       <p class="text-sm max-w-md mx-auto">Haz clic en uno o varios perfiles docentes de arriba para consultar tus plazos e instrucciones vigentes.</p>
     </div>
@@ -186,6 +203,7 @@
   let datosCSV = [];
   let rolesSeleccionados = new Set();
   let tareasCompletadas = new Set();
+  const MAX_ROLES = 3;
 
   // Cargar tareas marcadas como hechas desde localStorage
   try {
@@ -371,13 +389,21 @@
   }
 
   /**
-   * Activa o desactiva un rol en la selección múltiple y guarda la preferencia
+   * Activa o desactiva un rol en la selección múltiple (máximo 3 roles) y guarda la preferencia
    */
   function toggleRol(nombreRol) {
+    const avisoMax = document.getElementById('aviso-max-roles');
+
     if (rolesSeleccionados.has(nombreRol)) {
       rolesSeleccionados.delete(nombreRol);
+      avisoMax.classList.add('hidden');
     } else {
+      if (rolesSeleccionados.size >= MAX_ROLES) {
+        avisoMax.classList.remove('hidden');
+        return;
+      }
       rolesSeleccionados.add(nombreRol);
+      avisoMax.classList.add('hidden');
     }
 
     document.getElementById('badge-rol-guardado').classList.add('hidden');
@@ -390,6 +416,7 @@
   function limpiarRoles() {
     rolesSeleccionados.clear();
     document.getElementById('badge-rol-guardado').classList.add('hidden');
+    document.getElementById('aviso-max-roles').classList.add('hidden');
     guardarYActualizarRoles();
   }
 
@@ -401,6 +428,16 @@
       localStorage.setItem(STORAGE_KEY_ROLES, JSON.stringify(Array.from(rolesSeleccionados)));
     } catch (e) {}
 
+    const contadorEl = document.getElementById('contador-roles');
+    if (contadorEl) {
+      contadorEl.textContent = `${rolesSeleccionados.size} / ${MAX_ROLES} seleccionados`;
+      contadorEl.className = rolesSeleccionados.size > 0
+        ? 'text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full'
+        : 'text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full';
+    }
+
+    const limiteAlcanzado = rolesSeleccionados.size >= MAX_ROLES;
+
     document.querySelectorAll('.btn-rol').forEach(btn => {
       const rolBtn = btn.getAttribute('data-rol');
       const esActivo = rolesSeleccionados.has(rolBtn);
@@ -410,13 +447,14 @@
         btn.className = 'btn-rol flex items-center justify-between bg-blue-600 text-white border border-blue-600 px-3.5 py-3 rounded-xl font-semibold text-sm shadow-md shadow-blue-600/20 transition-all duration-150 text-left ring-2 ring-blue-600 ring-offset-1';
         if (indicator) {
           indicator.textContent = '✓';
-          indicator.className = 'check-indicator text-xs font-bold opacity-100';
+          indicator.className = 'check-indicator text-xs font-bold opacity-100 shrink-0 ml-2';
         }
       } else {
-        btn.className = 'btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left';
+        const opacidadExtra = limiteAlcanzado ? 'opacity-60' : '';
+        btn.className = `btn-rol group flex items-center justify-between bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 px-3.5 py-3 rounded-xl font-semibold text-sm transition-all duration-150 text-left ${opacidadExtra}`;
         if (indicator) {
           indicator.textContent = '○';
-          indicator.className = 'check-indicator text-xs opacity-40';
+          indicator.className = 'check-indicator text-xs opacity-40 shrink-0 ml-2';
         }
       }
     });
@@ -435,7 +473,7 @@
       document.getElementById('resumen-bar').classList.remove('flex');
       document.getElementById('contenedor-tareas').innerHTML = `
         <div class="text-center py-14 px-6 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500">
-          <div class="text-4xl mb-3">👆</div>
+          <div class="text-4xl mb-3 emoji-icon">👆</div>
           <h3 class="text-lg font-bold text-slate-800 mb-1">Ningún rol seleccionado</h3>
           <p class="text-sm max-w-md mx-auto">Haz clic en uno o varios perfiles docentes de arriba para consultar tus plazos e instrucciones vigentes.</p>
         </div>`;
@@ -558,7 +596,7 @@
     if (tareas.length === 0) {
       contenedor.innerHTML = `
         <div class="text-center py-12 px-6 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500">
-          <div class="text-3xl mb-2">✨</div>
+          <div class="text-3xl mb-2 emoji-icon">✨</div>
           <h3 class="text-base font-bold text-slate-800 mb-1">No hay instrucciones que mostrar</h3>
           <p class="text-sm">No constan tareas pendientes con los filtros actuales para <strong>${escaparHTML(listaRolesTexto)}</strong>.</p>
         </div>`;
@@ -586,7 +624,8 @@
         diasRestantes = Math.round((t.fechaObj.getTime() - hoy.getTime()) / msPorDia);
         if (diasRestantes < 0) {
           esRetraso = true;
-        } else if (diasRestantes <= 5) {
+        } else if (diasRestantes <= 7) {
+          // Aviso preventivo cuando falta una semana o menos para expirar
           esProxima = true;
         }
       }
@@ -606,18 +645,22 @@
       if (!estaHecha && esRetraso) {
         bannerAlerta = `
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-bold mb-3 badge-caducada">
-            ⚠️ ¡ATENCIÓN! Plazo vencido (hace ${Math.abs(diasRestantes)} ${Math.abs(diasRestantes) === 1 ? 'día' : 'días'})
+            <span class="emoji-icon">⚠️</span> ¡ATENCIÓN! Plazo vencido (hace ${Math.abs(diasRestantes)} ${Math.abs(diasRestantes) === 1 ? 'día' : 'días'})
           </div>`;
       } else if (!estaHecha && esProxima) {
-        const textoDias = diasRestantes === 0 ? '¡Vence hoy!' : `Vence en ${diasRestantes} ${diasRestantes === 1 ? 'día' : 'días'}`;
+        const textoDias = diasRestantes === 0
+          ? '¡Vence hoy!'
+          : diasRestantes === 7
+            ? 'Vence en 1 semana'
+            : `Vence en ${diasRestantes} ${diasRestantes === 1 ? 'día' : 'días'}`;
         bannerAlerta = `
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold mb-3">
-            ⏳ ${textoDias}
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500 text-white shadow-sm text-xs font-bold mb-3">
+            <span class="emoji-icon">⏳</span> ${textoDias}
           </div>`;
       }
 
       // Estilo del badge de fecha
-      let badgeFechaClase = 'bg-amber-50 text-amber-800 border-amber-200';
+      let badgeFechaClase = 'bg-slate-100 text-slate-700 border-slate-200';
       if (estaHecha) {
         badgeFechaClase = 'bg-slate-100 text-slate-500 border-slate-200';
       } else if (esRetraso) {
@@ -634,7 +677,7 @@
           
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
             <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug ${estaHecha ? 'line-through text-slate-400' : ''}">
-              📌 ${escaparHTML(t.accion)}
+              <span class="emoji-icon">📌</span> ${escaparHTML(t.accion)}
             </h2>
 
             <button 
@@ -646,16 +689,16 @@
                   : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900'
               }"
             >
-              ${estaHecha ? '✅ Completada' : '⬜ Marcar como hecha'}
+              ${estaHecha ? '<span class="emoji-icon">✅</span> Completada' : '<span class="emoji-icon">⬜</span> Marcar como hecha'}
             </button>
           </div>
 
           <div class="flex flex-wrap gap-2 mb-4">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-100">
-              👤 ${escaparHTML(t.rol)}
+              <span class="emoji-icon">👤</span> ${escaparHTML(t.rol)}
             </span>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${badgeFechaClase}">
-              📅 Fecha límite: ${escaparHTML(t.fechaTexto)}
+              <span class="emoji-icon">📅</span> Fecha límite: ${escaparHTML(t.fechaTexto)}
             </span>
           </div>
 
